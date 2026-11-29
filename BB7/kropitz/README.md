@@ -51,4 +51,5 @@ busycoq's `Individual.vo` and `Flip.vo` must be built (as in the CI job `bb7-kro
 `../verify/{BB72,Individual72,Defs,Uniq}.v`, then the 51 files here in dependency stages (files of one stage in
 parallel), runs the three probes and prints PASS. A local clean build took 522 s at three files in parallel (sum of file
 times 1205 s; the generated rule files take 10 to 60 s each, the three start-ups about 35 s each); `probe.log`, `probe2.log` and
-`probe3.log` are from a clean build.
+`probe3.log` are from a clean build. In CI (job `bb7-kropitz`, four at a time) the build takes about 2.5 minutes
+(sum of file times 436 s).

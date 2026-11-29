@@ -145,7 +145,8 @@ and the abstract layers are copies with the imports and that one cell changed.
 - Coq: [`kropitz/`](kropitz/), CI job `bb7-kropitz` (`python3 check.py -j 4`: compiles the four shared files of
   `verify/` and the 51 files here, runs the three probes, requires 18 closed theorems and no
   Admitted/Axiom/admit/Parameter). A local clean build took 522 s at three files in parallel (sum of file times
-  1205 s); `probe.log`, `probe2.log`, `probe3.log` are from it.
+  1205 s); `probe.log`, `probe2.log`, `probe3.log` are from it. In CI the job
+  takes about 3 minutes (148 s for the build, sum of file times 436 s).
 - Independent simulation: [`tools/k1_list_chk.py`](tools/k1_list_chk.py), a plain cell-by-cell simulator, checks the
   four list rules on random lists (and the halting ones count) for all three machines, and the start-up steps.
   Before the proof, the list machine was checked against a C++ simulator at every RF moment on random configurations

@@ -1068,7 +1068,7 @@ jobs:
     # BB7/kropitz: Kropitz's K1 1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB and its siblings K2, K3: halting, the exact
     # score 28 + 8 Xh + 2 A2 (K2: one less), f_omega(f_omega(2^^^4)) < sigma and champ_231's exact score < sigma.
     # check.py compiles 4 shared files of BB7/verify and the 51 files of BB7/kropitz in dependency stages, four at a
-    # time (about 20 minutes of compile time in total), then three probes with 18 closed theorems. Also runs the
+    # time (about 2.5 minutes in CI, 7 minutes of compile time in total), then three probes with 18 closed theorems. Also runs the
     # plain-Python rule checker BB7/tools/k1_list_chk.py.
     runs-on: ubuntu-latest
     timeout-minutes: 120

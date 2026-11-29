@@ -21,7 +21,7 @@ community.
   write-up (the list configurations and rules, the run with its two rebuilds, the exact score, the bounds, the
   relation to champ_231, the Coq proof, verification, credit).
 - [`kropitz/`](kropitz/README.md): the Coq proofs (busycoq `bd2e36f`, Coq 8.20.1; logical root `BB7`, with
-  `verify/`'s `Defs.v` and `Uniq.v`). Read `KStatement.v`. About 20 minutes of compile time in all (9 minutes at three files in parallel);
+  `verify/`'s `Defs.v` and `Uniq.v`). Read `KStatement.v`. About 2.5 minutes in CI (four files at a time) and 9 minutes on a local Windows machine at three;
   built and probed in CI (job `bb7-kropitz`), which requires 18 closed `Print Assumptions` reports.
 - [`tools/k1_list_chk.py`](tools/k1_list_chk.py): an independent literal simulator that re-checks the list rules on
   random lists, the halting ones count and the start-up, for all three machines.
