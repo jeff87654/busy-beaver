@@ -1,0 +1,112 @@
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+k2_table
+     : String.length k2_string = 48 /\
+       (forall (q : Q) (s : Sym),
+        tmK2 (q, s) = parse_slot k2_string (st_idx q) (sym_idx s))
+k2_halts
+     : halts tmK2 c0
+k2_halting_config
+     : exists c : Q * tape,
+         c0 -[ tmK2 ]->* c /\ halted tmK2 c /\ ones c sigmaK2
+k2_score
+     : forall (c : Q * tape) (N : nat),
+       c0 -[ tmK2 ]->* c -> halted tmK2 c -> ones c N -> N = sigmaK2
+k2_fgh
+     : forall (c : Q * tape) (N : nat),
+       c0 -[ tmK2 ]->* c ->
+       halted tmK2 c ->
+       ones c N ->
+       fin_fgh (fin_fgh (arrow 3 2 4) (arrow 3 2 4))
+         (fin_fgh (arrow 3 2 4) (arrow 3 2 4)) < N /\ 
+       W0 + 4 = arrow 3 2 4
+k2_beats_champ231
+     : forall (c : Q * tape) (N : nat),
+       c0 -[ tmK2 ]->* c -> halted tmK2 c -> ones c N -> 2 * W 20 5 + 7 < N
+tmK2 =
+fun pat : Q * Sym =>
+match pat with
+| (B, 0) => Some (1, L, C)
+| (B, 1) => Some (1, R, A)
+| (C, 0) => Some (1, R, E)
+| (C, 1) => Some (0, L, D)
+| (D, 0) => Some (0, R, B)
+| (D, 1) => Some (0, L, BB72.G)
+| (E, 0) => Some (0, R, F)
+| (E, 1) => Some (0, R, C)
+| (F, 0) => Some (1, L, A)
+| (F, 1) => None
+| (A, 1) | (BB72.G, 0) => Some (0, L, C)
+| _ => Some (1, R, B)
+end
+     : TM
+k2_string =
+String.String (Ascii.Ascii true false false false true true false false)
+  (String.String (Ascii.Ascii false true false false true false true false)
+     (String.String
+        (Ascii.Ascii false true false false false false true false)
+        (String.String
+           (Ascii.Ascii false false false false true true false false)
+           (String.String
+              (Ascii.Ascii false false true true false false true false)
+              (String.String
+                 (Ascii.Ascii true true false false false false true false)
+                 (String.String
+                    (Ascii.Ascii true true true true true false true false)
+                    (String.String
+                       (Ascii.Ascii true false false false true true false
+                          false)
+                       (String.String
+                          (Ascii.Ascii false false true true false false true
+                             false)
+                          (String.String
+                             (Ascii.Ascii true true false false false false
+                                true false)
+                             (String.String
+                                (Ascii.Ascii true false false false true true
+                                   false false)
+                                (String.String
+                                   (Ascii.Ascii false true false false true
+                                      false true false)
+                                   (String.String
+                                      (Ascii.Ascii true false false false
+                                         false false true false)
+                                      (String.String
+                                         (Ascii.Ascii true true true true
+                                            true false true false)
+                                         (String.String
+                                            (Ascii.Ascii true false false
+                                               false true true false false)
+                                            (String.String
+                                               (Ascii.Ascii false true false
+                                                 false true false true false)
+                                               (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false false true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false false true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false false true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true true false true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true false
+                                                 false)
+                                                 (String.String (...) (...)))))))))))))))))))))))
+     : String.string
+sigmaK2 = 27 + 8 * Xh + 2 * A2
+     : nat

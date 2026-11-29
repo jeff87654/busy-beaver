@@ -1,5 +1,7 @@
 # BB(7): `1RB0RG_1RC1RB_0RD---_0LE0LD_0LF1LE_1RA1LF_0LD0RB` (champ_231)
 
+> **Previous BB(7) entry.** Beaten by Kropitz's K1, [`1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB.md`](1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB.md) (2026-11-29), whose score is proved to be above this machine's exact score 2·W 20 5 + 7.
+
 A 7-state, 2-symbol Turing machine that halts from the blank tape with
 
     σ = 6·a_f + 7  >  3↑^20 3 = 3↑^19 (3↑^19 3),
