@@ -18,7 +18,7 @@ notebook: only what is proved here counts.
 
 | | machine | proved bound (Coq) | found by | added |
 |---|---|---|---|---|
-| [**BB(7)**](#bb7) | [champ_231](BB7/1RB0RG_1RC1RB_0RD---_0LE0LD_0LF1LE_1RA1LF_0LD0RB.md) | 3↑^20 3 < σ | Argon | 2026&#8209;10&#8209;22 |
+| [**BB(7)**](#bb7) | [K1](BB7/1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB.md) | f_ω(f_ω(2↑↑↑4)) < σ | Kropitz | 2026&#8209;11&#8209;29 |
 | [**BB(8)**](#bb8) | [M8](BB8/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LH0LC_1RG1LD_0RG0RF_1RG---.md) | f_ω(f_ω(f_ω(12))) < σ < f_ω(f_ω(f_ω(13))) | this project | 2026&#8209;10&#8209;19 |
 | [**BB(9)**](#bb9) | [h003](BB9/1RB0RA_1LC1LF_1RD0LB_1RA1LE_0LH0LC_1RG1LD_0RG0RF_0LI---_1RI1RC.md) | f_ω(f_ω(f_ω(f_ω(f_ω(f_ω(f_ω(12))))))) < σ | this project | 2026&#8209;10&#8209;22 |
 | [**BB(10)**](#bb10) | [n1](BB10/1RB0RA_1LC1LF_1RD0LB_1RA1LE_1LI0LC_0RG1LD_1RH1LG_1LC0RG_0LJ0LI_1RZ0LC.md) | f_(ω+1)((3T − 13)/7 − 2) < N < f_(ω+1)(6T), T = 2↑^37 3 | this project | 2026&#8209;10&#8209;08 |
@@ -54,13 +54,25 @@ are defined in the [notes](#notes).
 
 #### BB(7)
 
-**champ_231** · [write-up](BB7/1RB0RG_1RC1RB_0RD---_0LE0LD_0LF1LE_1RA1LF_0LD0RB.md) · its twin champ_232 = `…_1LC0RB` has the same score
+**K1** · [write-up](BB7/1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB.md) · siblings K2 = `…_0RF0RC_1LA1RZ_…` (σ − 1) and K3 = `…_1RA1RZ_…` (same σ)
+
+```
+1RB0LC_1LC1RA_1RE0LD_0RB0LG_1RF0RC_1LG1RZ_0LC1RB
+```
+
+- **Proved (Coq):** f_ω(f_ω(2↑↑↑4)) < σ, with σ = 28 + 8·Xh + 2·A2 exactly (Xh, A2 explicit Ackermann-type numbers); above champ_231's exact score 2·W₂₀(5) + 7; the same for K2 and K3, with σ(K2) = σ(K1) − 1 (the wiki lists the three as tied); not yet reviewed by the bbchallenge community
+- **Main theorems:** `k1_halts`, `k1_score`, `k1_fgh`, `k1_beats_champ231` (and `k2_*`, `k3_*`)
+- **Checked:** CI `bb7-kropitz`
+- **Found by:** Pavel Kropitz (November 2026, bbchallenge wiki BB(7) page, no proof there); analysis and Coq proof here
+- **Added:** 2026-11-29
+
+Previous entry, now beaten by K1 (`k1_beats_champ231`): **champ_231** · [write-up](BB7/1RB0RG_1RC1RB_0RD---_0LE0LD_0LF1LE_1RA1LF_0LD0RB.md) · its twin champ_232 = `…_1LC0RB` has the same score
 
 ```
 1RB0RG_1RC1RB_0RD---_0LE0LD_0LF1LE_1RA1LF_0LD0RB
 ```
 
-- **Proved (Coq):** 3↑^20 3 < σ, with σ = 2·W₂₀(5) + 7 exactly; above the champion's 3·(2↑^13 3) + 22 (not yet reviewed by the bbchallenge community)
+- **Proved (Coq):** 3↑^20 3 < σ, with σ = 2·W₂₀(5) + 7 exactly; above the May 2025 champion's 3·(2↑^13 3) + 22
 - **Main theorems:** `c231_halts`, `c231_score`, `c231_lower`, `c231_beats_bb7_champion` (and `c232_*`)
 - **Checked:** CI `bb7`
 - **Found by:** Argon (a Google Gemini model run by the repository owner) in this project's scan of the bbchallenge BB(7) holdout list; Coq proof here
@@ -435,7 +447,7 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
 ### Notes
 
 - σ is the score: the number of ones on the tape after the halting transition. Where the halting transition is read
-  on a 1 (champ_231/232: C1 undefined; M8 and h003: H1 undefined; the earlier BB(14) entry M14_31: N1 undefined), σ = N, the ones count of the
+  on a 1 (K1, K2, K3: F1 undefined; champ_231/232: C1 undefined; M8 and h003: H1 undefined; the earlier BB(14) entry M14_31: N1 undefined), σ = N, the ones count of the
   halted configuration; where it is `1RZ` read on a 0 (n1, C4, P12, M13_19, M14_fw3x4, J15_fw13, J16_w2, J17_champ, J19_sq, J20_cube, B21, W2PR, and the previous entries M11b, M12, M13, M13b, M14, M14b, M14d_18, M14_fw3, M16_B, M16_C, M17_B, J18_w2_C, M18_229round, BB18_fw3, J19, M19_fw4 and J20), σ = N + 1; R18c (R1), the previous BB(18) entries R18a (R1) and M18_4round (R1) and the earlier BB(19) entry M19_fw4_A (S1) halt on
   `1RZ` read on a 1, so σ = N. The hydra machines hydra29 to hydra34
   halt on B0 = `---` read on a 0, so σ = N or N + 1 by convention; their bounds are on N, so they hold for σ
@@ -457,7 +469,7 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
   (f_k = `FGH (ofin k)`, f_ω = `FGH omega`, f_(ω+1) = `FGH (osucc omega)`); [`FGH/KnuthFGH.v`](FGH/KnuthFGH.v) relates
   Knuth's arrows to them (2↑^k x ≤ f_(k+1)(x), and f_(k+1)(x) ≤ 2↑^k(3x) for x ≥ 4), and the arrow statements of those
   entries stay in their details blocks.
-- Comparisons, in Coq: champ_231 and champ_232 are above the BB(7) champion's score 3·(2↑^13 3) + 22 (our analysis
+- Comparisons, in Coq: K1, K2 and K3 are above champ_231's exact score (`k1_beats_champ231`, from champ_231's own definitions `U`, `W`); champ_231 and champ_232 are above the May 2025 BB(7) champion's score 3·(2↑^13 3) + 22 (our analysis
   of that machine, on paper) and the wiki's lower bound 2↑^11 (2↑^11 3); M8 beats champ35's and fw2's exact scores;
   h003 is above M8's Coq upper bound; n1 beats Racheline's 2024 BB(10) champion against that machine's Coq-proved exact score; M11b is above n1's Coq upper bound; C4 is above M11b's exact score (`beats_M11b`, `beats_M11b_score`: M11b's Coq upper bound) and above M12's exact score (`beats_M12_exact`, `beats_M12_score`: an upper bound on M12 from its own definitions); P12 (BB(12)) is above C4's exact score + 1 (`beats_C4_exact`, `beats_C4_score`: an upper bound on C4 from its own definitions), so above BB(11) + 1 as given by C4; M13_19 is above M13b's exact score and M14_fw3 above M14_31's (`beats_M13b_exact`, `beats_M14_31_exact`: Coq upper bounds on those scores, proved from the older machines' own definitions); M14_fw3x4 is above M14_fw3's exact score (`beats_M14_fw3_exact`, `beats_M14_fw3_all`: Neon's file proves M14_fw3's exact count at most f_(ω+3)(f_ω(13)) from its own definitions, and `M14_fw3_score_agrees` identifies that count with the published one); T12a (the previous BB(12) entry, kept in `BB12/`) beats n1's exact score; R18a's proved bound is above J19's and M18_229round's proved bounds (`beats_J19`, `beats_M18_229`); M14_31's is above M14d_18's (`beats_M14d_18`), J15_fw13's above M14_31's (`beats_M14_31`), J16_w2's above J15_fw13's, M14_31's, M16_C's and M17_B's (`beats_J15`, `beats_M14_31`, `beats_M16_C`, `beats_M17_B`), and J18_w2_C's above R18a's and J16_w2's (`beats_R18a`, `beats_J16`); J17_champ, R18c, J19_sq and J20_cube are above the exact scores of the machines they replace (`beats_J16_exact`: BB(16) + 1 = J16_w2 + 1; `beats_J18C_exact` and `beats_J17_exact`: J18_w2_C and BB(17) + 1; `beats_R18c_exact` and `beats_J20_exact`: BB(18) + 1 and J20; `beats_J19sq_exact`: BB(19) + 1), by upper bounds on those scores proved from the older machines' own definitions with the generic bounds of `JZ_UB.v`; besides its own bound, each one's `sigma_lower_bound` also states the replaced entry's proved bound; the following compare proved lower bounds; 44-B (BB(4,4)) is above the exact scores of 44-A and 44-C
   (`BB44B_beats_A`, `BB44B_beats_C`: all exact, in one development), and 44-C above the exact score of loader3229's
