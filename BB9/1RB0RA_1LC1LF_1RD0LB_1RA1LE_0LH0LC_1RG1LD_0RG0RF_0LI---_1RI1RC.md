@@ -1,5 +1,7 @@
 # h003: a 9-state machine above f_ω⁷(12), four levels above M8
 
+> **Previous BB(9) entry.** Superseded by Q9, [`1RC1RA_..._1LG0LI_1LH1RZ.md`](1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ.md) (Teruhashisama and Gemini; Coq proof here, 2026-11-29), whose proved bound f_(ω+1)(3↑↑↑3) < σ is f_(ω+1)-level. The two scores are not compared in Coq: no upper bound on h003's score is proved.
+
     1RB0RA_1LC1LF_1RD0LB_1RA1LE_0LH0LC_1RG1LD_0RG0RF_0LI---_1RI1RC
 
 Below we call this machine **h003**, its label in the re-screen that found it (section 4). It halts from the blank tape.
