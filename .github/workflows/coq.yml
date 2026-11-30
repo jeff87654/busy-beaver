@@ -1,7 +1,7 @@
 name: Coq proofs
 
 # Builds busycoq at the pinned commit with Coq 8.20.1 and checks the proofs of each entry: BB8/verify, BB8/verify_m8,
-# BB9/verify_fw2 (stage 1), BB9/verify_c04, BB9/verify_f3, BB9/verify_c7, BB9/verify_h003, BB9/verify_q9, BB7/, BB7/kropitz, BB7/holdouts, BB11/verify (without the n1 comparison), BB12/verify_m12, BB12/verify_p12, BB13/, BB14/, BB15/, BB16/, BB17/, BB18/, BB19/, BB20/, BB21/, BB25/, BB29/ to BB33/, BB34_2/, BB43/, BB53/, BB34/, BB44/, BB54/, FGH/, PA/m238, PA/goldbach and ZF/. Not built here, because they take long
+# BB9/verify_fw2 (stage 1), BB9/verify_c04, BB9/verify_f3, BB9/verify_c7, BB9/verify_h003, BB9/verify_q9, BB7/, BB7/kropitz, BB7/holdouts, BB11/verify (without the n1 comparison), BB12/verify_m12, BB12/verify_p12, BB13/, BB14/, BB15/, BB16/, BB17/, BB18/, BB19/, BB20/, BB21/, BB25/, BB29/ to BB33/, BB34_2/, BB43/, BB53/, BB73/, BB83/, BB34/, BB44/, BB54/, BB64/, BB74/, BB35/, FGH/, PA/m238, PA/goldbach and ZF/. Not built here, because they take long
 # (recorded local builds are in their directories): BB10/ (about 20 minutes), BB11/'s comparison with n1 (about 6 minutes), BB12/verify (about 3 hours) and stage 2 of
 # BB9/verify_fw2 (about 2 hours).
 #
@@ -47,6 +47,11 @@ jobs:
       bb44: ${{ steps.f.outputs.bb44 }}
       bb54: ${{ steps.f.outputs.bb54 }}
       bb53: ${{ steps.f.outputs.bb53 }}
+      bb73: ${{ steps.f.outputs.bb73 }}
+      bb83: ${{ steps.f.outputs.bb83 }}
+      bb64: ${{ steps.f.outputs.bb64 }}
+      bb74: ${{ steps.f.outputs.bb74 }}
+      bb35: ${{ steps.f.outputs.bb35 }}
       fgh: ${{ steps.f.outputs.fgh }}
       bb7: ${{ steps.f.outputs.bb7 }}
       bb7-kropitz: ${{ steps.f.outputs.bb7-kropitz }}
@@ -113,8 +118,23 @@ jobs:
             bb53:                         # BB53/verify_cmp also loads BB43/verify and a copy of BB31/verify/multifile/Ord.v
               - '{BB53/**,BB43/verify/**,BB31/verify/multifile/Ord.v}'
               - '!**/*.md'
-            fgh:                          # loads BB34/verify, BB43/verify, BB44/verify_44b (copies of verify_44c), BB54/verify_54l (and verify)
-              - '{FGH/**,BB34/verify/**,BB43/verify/**,BB44/verify_44b/**,BB44/verify_44c/**,BB54/verify/**,BB54/verify_54l/**,BB31/verify/multifile/Ord.v}'
+            bb73:
+              - 'BB73/**'
+              - '!**/*.md'
+            bb83:
+              - 'BB83/**'
+              - '!**/*.md'
+            bb64:                         # BB64/fgh is compared with FGH/Ord.v and FGH/KnuthFGH.v
+              - '{BB64/**,FGH/Ord.v,FGH/KnuthFGH.v}'
+              - '!**/*.md'
+            bb74:
+              - 'BB74/**'
+              - '!**/*.md'
+            bb35:
+              - 'BB35/**'
+              - '!**/*.md'
+            fgh:                          # loads BB34/verify, BB43/verify, BB44/verify_44b (copies of verify_44c), BB54/verify_54l (and verify), BB35/verify, BB73/verify, BB74/verify, BB83/verify
+              - '{FGH/**,BB34/verify/**,BB43/verify/**,BB44/verify_44b/**,BB44/verify_44c/**,BB54/verify/**,BB54/verify_54l/**,BB35/verify/**,BB73/verify/**,BB74/verify/**,BB83/verify/**,BB31/verify/multifile/Ord.v}'
               - '!**/*.md'
             bb7:
               - 'BB7/**'
@@ -1023,11 +1043,238 @@ jobs:
             exit 1
           fi
 
+  bb73:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.bb73 == 'true'
+    # BB73/: loader3229's BB(7,3) machine 2RD1LE2RA_0LE2LE2RB_1RF1RC2RB_0RC0LG1LD_1RC2LE1LG_1RG0LA1RZ_1LD2RA2LG (Coq proof
+    # by Hunyuan Hy4): halting, sigma = 2 mfin + 5 and F_1(11) < sigma for the Knuth-arrow F_1 (about two minutes).
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: coqorg/coq:8.20.1
+      options: --user root
+    env:
+      BUSYCOQ_COMMIT: bd2e36f6aa204eb011742d2ca6c8741102b2e59e
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Put the image's opam switch on PATH
+        run: |
+          if ! command -v coqc >/dev/null; then
+            dirname "$(ls -d /home/coq/.opam/*/bin/coqc | head -1)" >> "$GITHUB_PATH"
+          fi
+          command -v git >/dev/null || (apt-get update && apt-get install -y git)
+
+      - uses: actions/checkout@v4
+
+      - name: Build busycoq (pinned commit, only the files the proofs depend on)
+        run: |
+          git clone https://github.com/meithecatte/busycoq "$RUNNER_TEMP/busycoq"
+          cd "$RUNNER_TEMP/busycoq"
+          git checkout "$BUSYCOQ_COMMIT"
+          cd verify
+          coq_makefile -Q . BusyCoq -o Makefile.coq LibTactics.v Helper.v TM.v Compute.v Flip.v Permute.v Individual.v
+          make -f Makefile.coq Individual.vo Flip.vo
+
+      - name: Compile BB73 and run the probe
+        working-directory: BB73/verify
+        run: |
+          BUSYCOQ="$RUNNER_TEMP/busycoq/verify" bash ./compile_clean.sh 2>&1 | tee compile_ci.log
+          closed=$(grep -c 'Closed under the global context' probe.log || true)
+          if grep -q 'Axioms:' probe.log || [ "$closed" -ne 11 ]; then
+            echo "::error::probe.v did not report eleven axiom-free theorems"
+            exit 1
+          fi
+
+  bb83:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.bb83 == 'true'
+    # BB83/: loader3229's BB(8,3) machine 2LH1LE2RA_..._2RD1LF1LG (Coq proof by Hunyuan Hy4): halting, sigma = 2 mfin + 7
+    # and F_1^3(F^3(14)) < sigma for the Knuth-arrow F, F_1 (about two minutes).
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: coqorg/coq:8.20.1
+      options: --user root
+    env:
+      BUSYCOQ_COMMIT: bd2e36f6aa204eb011742d2ca6c8741102b2e59e
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Put the image's opam switch on PATH
+        run: |
+          if ! command -v coqc >/dev/null; then
+            dirname "$(ls -d /home/coq/.opam/*/bin/coqc | head -1)" >> "$GITHUB_PATH"
+          fi
+          command -v git >/dev/null || (apt-get update && apt-get install -y git)
+
+      - uses: actions/checkout@v4
+
+      - name: Build busycoq (pinned commit, only the files the proofs depend on)
+        run: |
+          git clone https://github.com/meithecatte/busycoq "$RUNNER_TEMP/busycoq"
+          cd "$RUNNER_TEMP/busycoq"
+          git checkout "$BUSYCOQ_COMMIT"
+          cd verify
+          coq_makefile -Q . BusyCoq -o Makefile.coq LibTactics.v Helper.v TM.v Compute.v Flip.v Permute.v Individual.v
+          make -f Makefile.coq Individual.vo Flip.vo
+
+      - name: Compile BB83 and run the probe
+        working-directory: BB83/verify
+        run: |
+          BUSYCOQ="$RUNNER_TEMP/busycoq/verify" bash ./compile_clean.sh 2>&1 | tee compile_ci.log
+          closed=$(grep -c 'Closed under the global context' probe.log || true)
+          if grep -q 'Axioms:' probe.log || [ "$closed" -ne 11 ]; then
+            echo "::error::probe.v did not report eleven axiom-free theorems"
+            exit 1
+          fi
+
+  bb64:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.bb64 == 'true'
+    # BB64/: loader3229's BB(6,4) machine 1RB3LC1LD2RA_2RC1RF2LB2LB_..._0LC0LB0LD1RZ (54-L plus one state; Coq proof by
+    # Hunyuan Hy4): halting, the exact score count and f_(w+1)^4(65536) < sigma in the FGH, with BB64/fgh, byte-identical
+    # copies of FGH/Ord.v and FGH/KnuthFGH.v (about two minutes).
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: coqorg/coq:8.20.1
+      options: --user root
+    env:
+      BUSYCOQ_COMMIT: bd2e36f6aa204eb011742d2ca6c8741102b2e59e
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Put the image's opam switch on PATH
+        run: |
+          if ! command -v coqc >/dev/null; then
+            dirname "$(ls -d /home/coq/.opam/*/bin/coqc | head -1)" >> "$GITHUB_PATH"
+          fi
+          command -v git >/dev/null || (apt-get update && apt-get install -y git)
+
+      - uses: actions/checkout@v4
+
+      - name: Build busycoq (pinned commit, only the files the proofs depend on)
+        run: |
+          git clone https://github.com/meithecatte/busycoq "$RUNNER_TEMP/busycoq"
+          cd "$RUNNER_TEMP/busycoq"
+          git checkout "$BUSYCOQ_COMMIT"
+          cd verify
+          coq_makefile -Q . BusyCoq -o Makefile.coq LibTactics.v Helper.v TM.v Compute.v Flip.v Permute.v Individual.v
+          make -f Makefile.coq Individual.vo Flip.vo
+
+      - name: BB64/fgh is a copy of FGH/Ord.v and FGH/KnuthFGH.v
+        run: |
+          cmp BB64/fgh/Ord.v FGH/Ord.v
+          cmp BB64/fgh/KnuthFGH.v FGH/KnuthFGH.v
+
+      - name: Compile BB64 and run the probe
+        working-directory: BB64/verify
+        run: |
+          BUSYCOQ="$RUNNER_TEMP/busycoq/verify" bash ./compile_clean.sh 2>&1 | tee compile_ci.log
+          closed=$(grep -c 'Closed under the global context' probe.log || true)
+          if grep -q 'Axioms:' probe.log || [ "$closed" -ne 8 ]; then
+            echo "::error::probe.v did not report eight axiom-free theorems"
+            exit 1
+          fi
+
+  bb74:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.bb74 == 'true'
+    # BB74/: loader3229's BB(7,4) machine 3RD1LE2RA1LF_..._1LD2RA2LG0RB (Coq proof by Hunyuan Hy4): halting,
+    # sigma = 2 mfin + 7 and F_3(21) < sigma for the Knuth-arrow F_3 (about four minutes).
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: coqorg/coq:8.20.1
+      options: --user root
+    env:
+      BUSYCOQ_COMMIT: bd2e36f6aa204eb011742d2ca6c8741102b2e59e
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Put the image's opam switch on PATH
+        run: |
+          if ! command -v coqc >/dev/null; then
+            dirname "$(ls -d /home/coq/.opam/*/bin/coqc | head -1)" >> "$GITHUB_PATH"
+          fi
+          command -v git >/dev/null || (apt-get update && apt-get install -y git)
+
+      - uses: actions/checkout@v4
+
+      - name: Build busycoq (pinned commit, only the files the proofs depend on)
+        run: |
+          git clone https://github.com/meithecatte/busycoq "$RUNNER_TEMP/busycoq"
+          cd "$RUNNER_TEMP/busycoq"
+          git checkout "$BUSYCOQ_COMMIT"
+          cd verify
+          coq_makefile -Q . BusyCoq -o Makefile.coq LibTactics.v Helper.v TM.v Compute.v Flip.v Permute.v Individual.v
+          make -f Makefile.coq Individual.vo Flip.vo
+
+      - name: Compile BB74 and run the probe
+        working-directory: BB74/verify
+        run: |
+          BUSYCOQ="$RUNNER_TEMP/busycoq/verify" bash ./compile_clean.sh 2>&1 | tee compile_ci.log
+          closed=$(grep -c 'Closed under the global context' probe.log || true)
+          if grep -q 'Axioms:' probe.log || [ "$closed" -ne 11 ]; then
+            echo "::error::probe.v did not report eleven axiom-free theorems"
+            exit 1
+          fi
+
+  bb35:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.bb35 == 'true'
+    # BB35/: Racheline's BB(3,5) machine 1RB3LB4LC2RA4LB_2LC3RB1LC2RA1RZ_3RB1LB3LC2RC4LC (Coq proof by MiniMax):
+    # halting, the exact score as a nested Knuth expression and F(2^15 5) < sigma for the Knuth-arrow F (about two minutes).
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: coqorg/coq:8.20.1
+      options: --user root
+    env:
+      BUSYCOQ_COMMIT: bd2e36f6aa204eb011742d2ca6c8741102b2e59e
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Put the image's opam switch on PATH
+        run: |
+          if ! command -v coqc >/dev/null; then
+            dirname "$(ls -d /home/coq/.opam/*/bin/coqc | head -1)" >> "$GITHUB_PATH"
+          fi
+          command -v git >/dev/null || (apt-get update && apt-get install -y git)
+
+      - uses: actions/checkout@v4
+
+      - name: Build busycoq (pinned commit, only the files the proofs depend on)
+        run: |
+          git clone https://github.com/meithecatte/busycoq "$RUNNER_TEMP/busycoq"
+          cd "$RUNNER_TEMP/busycoq"
+          git checkout "$BUSYCOQ_COMMIT"
+          cd verify
+          coq_makefile -Q . BusyCoq -o Makefile.coq LibTactics.v Helper.v TM.v Compute.v Flip.v Permute.v Individual.v
+          make -f Makefile.coq Individual.vo Flip.vo
+
+      - name: Compile BB35 and run the probe
+        working-directory: BB35/verify
+        run: |
+          BUSYCOQ="$RUNNER_TEMP/busycoq/verify" bash ./compile_clean.sh 2>&1 | tee compile_ci.log
+          closed=$(grep -c 'Closed under the global context' probe.log || true)
+          if grep -q 'Axioms:' probe.log || [ "$closed" -ne 35 ]; then
+            echo "::error::probe.v did not report thirty-five axiom-free theorems"
+            exit 1
+          fi
+
   fgh:
     needs: changes
     if: needs.changes.outputs.all == 'true' || needs.changes.outputs.fgh == 'true'
     # FGH/: the multi-symbol entries' bounds in the standard fast-growing hierarchy (Ord.v), with the bridge KnuthFGH.v;
-    # builds the entry directories it loads first (BB34/verify, BB43/verify, BB44/verify_44b, BB54/verify_54l) (about 10 minutes).
+    # builds the entry directories it loads first (BB34/verify, BB43/verify, BB44/verify_44b, BB54/verify_54l, BB35/verify,
+    # BB73/verify, BB74/verify, BB83/verify) (about 20 minutes).
     runs-on: ubuntu-latest
     timeout-minutes: 60
     container:
@@ -1061,10 +1308,10 @@ jobs:
         working-directory: FGH
         run: |
           BUSYCOQ="$RUNNER_TEMP/busycoq/verify" bash ./compile_clean.sh 2>&1 | tee compile_ci.log
-          expected=$(cat probe34.v probe43.v probe44.v probe54.v | grep -c '^Print Assumptions')
+          expected=$(cat probe34.v probe43.v probe44.v probe54.v probe_fk.v probe35.v probe73.v probe74.v probe83.v | grep -c '^Print Assumptions')
           closed=$(grep -c 'Closed under the global context' probe.log || true)
-          if grep -q 'Axioms:' probe.log || [ "$expected" -ne 12 ] || [ "$closed" -ne "$expected" ]; then
-            echo "::error::the probes did not report 12 axiom-free theorems"
+          if grep -q 'Axioms:' probe.log || [ "$expected" -ne 18 ] || [ "$closed" -ne "$expected" ]; then
+            echo "::error::the probes did not report 18 axiom-free theorems"
             exit 1
           fi
 

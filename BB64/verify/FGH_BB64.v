@@ -83,15 +83,23 @@ Proof.
            f_omega1_mono64 W_le_f1 W_ge_4 i x Hx).
 Qed.
 
-(** The exact statement requested:  f_(omega+1)^4(65536) < sigma. *)
+(** In the fast-growing hierarchy:  f_(omega+1)^4(65536) < sigma. *)
 Theorem bb64_fgh_four :
   Nat.iter 4 (FGH (osucc omega)) (2 ^ 16) < BB64_score.sigma.
 Proof.
-  assert (H4 : 4 <= 2 ^ 16) by (vm_compute; lia).
-  pose proof (iter_W_le_iter_f1 4 (2 ^ 16) H4) as Hmono.
-  assert (Hsig : Nat.iter 4 BB64_bound.f_omega1 (2 ^ 16) < BB64_score.sigma) by
-    (exact BB64_bound.sigma_beats_four_f_omega1).
-  lia.
+  (* 2 ^ 16 is abstracted before lia, so that no proof term mentions the unary 65536
+     (the original proof overflowed the kernel's stack on Linux). *)
+  pose proof BB64_bound.sigma_beats_four_f_omega1 as Hsig.
+  assert (H4 : 4 <= 2 ^ 16) by
+    (apply Nat.le_trans with (m := 2 ^ 2); [apply Nat.le_refl | apply Nat.pow_le_mono_r; lia]).
+  revert Hsig H4. generalize (2 ^ 16). intros N Hsig H4.
+  pose proof (iter_W_le_iter_f1 4 N H4) as Hmono.
+  change (Nat.iter 4 BB64_bound.f_omega1 N) with
+    (BB64_bound.f_omega1 (BB64_bound.f_omega1 (BB64_bound.f_omega1 (BB64_bound.f_omega1 N)))) in Hmono.
+  revert Hsig Hmono.
+  generalize (BB64_bound.f_omega1 (BB64_bound.f_omega1 (BB64_bound.f_omega1 (BB64_bound.f_omega1 N))))
+             (Nat.iter 4 (FGH (osucc omega)) N).
+  intros a b H1 H2. lia.
 Qed.
 
 Print Assumptions bb64_fgh_four.

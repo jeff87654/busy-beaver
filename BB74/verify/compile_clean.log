@@ -1,17 +1,17 @@
+# From-scratch build of BB74/verify after the PR #72 follow-up, 2026-11-29: Coq 8.20.1 (Coq Platform 2025.01), Windows 11,
+# shared machine (wall-clock times, total=201 s in all); busycoq bd2e36f.  Command: BUSYCOQ=<busycoq>/verify ./compile_clean.sh; stderr was empty.
 == BB74.v ==
-   ok, 4 s
+   ok, 10 s
 == Individual74.v ==
-   ok, 3 s
+   ok, 9 s
 == BB74_rules.v ==
-   ok, 4 s
+   ok, 13 s
 == BB74_start.v ==
-   ok, 45 s
+   ok, 137 s
 == BB74_run.v ==
-   ok, 4 s
+   ok, 10 s
 == BB74_score.v ==
-   ok, 3 s
+   ok, 10 s
 COMPILE DONE
-probe: 9 theorems closed under the global context
-0
+probe: 11 of 11 theorems closed under the global context
 no axioms
-EXIT=0

@@ -1,10 +1,11 @@
-(** * Rules for the new BB(5,4) f_{omega+1} champion:
-      1RB3LC1LD2RA_2RC1RZ2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE *)
+(** * Rules for the BB(6,4) machine
+      1RB3LC1LD2RA_2RC1RF2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE_0LC0LB0LD1RZ
+    (54-L, 1RB3LC1LD2RA_2RC1RZ2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE, with B1 = 1RF and a new state F). *)
 
 (** Tape convention (busycoq): [l <{{Q}} r] has the head on [hd l]; [l {{Q}}> r] has the head on
     [hd r].  A left stream is listed from the head outwards, so the Ligocki word
     "0^inf 3^(2m+1) 2^k A> 1^n R" is [(Bcfg k n m r)] with left stream
-    [[2]^^k *> [3]^^(2m+1) *> const 0].  The halting transition B1 = 1RZ is [None].
+    [[2]^^k *> [3]^^(2m+1) *> const 0].  The halting transition F3 = 1RZ is [None].
 
     In strict Tree Normal Form (TNF):
       - State C is Kropitz's B, state E is Kropitz's C;
@@ -16,7 +17,7 @@ From Coq Require Import Lia PeanoNat List.
 Import ListNotations.
 Set Default Goal Selector "!".
 
-(* machine: 1RB3LC1LD2RA_2RC1RZ2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE *)
+(* machine: 1RB3LC1LD2RA_2RC1RF2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE_0LC0LB0LD1RZ *)
 Definition tm : TM := fun '(q, s) =>
   match q, s with
   | A, 0 => Some (1, R, B)  | A, 1 => Some (3, L, C)  | A, 2 => Some (1, L, D)  | A, 3 => Some (2, R, A)

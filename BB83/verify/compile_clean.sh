@@ -16,5 +16,5 @@ for f in BB83 Individual83 BB83_rules BB83_start BB83_run BB83_score; do
 done
 echo "COMPILE DONE"
 "$COQC" -Q "$BUSYCOQ" BusyCoq -Q . TM83 probe.v > probe.log
-echo "probe: $(grep -c 'Closed under the global context' probe.log) theorems closed under the global context"
-grep -c 'Axioms' probe.log && echo "PROBLEM: axioms present" || echo "no axioms"
+echo "probe: $(grep -c 'Closed under the global context' probe.log) of 11 theorems closed under the global context"
+if grep -q 'Axioms' probe.log; then echo "PROBLEM: axioms present"; else echo "no axioms"; fi

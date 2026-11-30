@@ -1,3 +1,10 @@
+c_final =
+1 >> [1] ^^ S (S (S (2 * mfin))) *> const 0 {{F}}> 3 >> 2 >> 1 >> const 0
+     : Q * tape
+final_cells = ([1] ^^ (2 * mfin + 4) ++ [1; 2; 1])%list
+     : list sym
+sigma = 2 * mfin + 7
+     : nat
 bb74_halts
      : halts tm c0
 reaches_final
@@ -6,10 +13,16 @@ final_halted
      : halted tm c_final
 fomega3_21_lt_sigma
      : f_omega3 21 < sigma
+final_cells_count
+     : Datatypes.length final_cells = sigma
+final_cells_all_nonblank
+     : forall y : sym, In y final_cells -> y <> 0
 bb74_main
      : halts tm c0 /\
        c0 -->* c_final /\
        halted tm c_final /\ sigma = 2 * mfin + 7 /\ f_omega3 21 < sigma
+Closed under the global context
+Closed under the global context
 Closed under the global context
 Closed under the global context
 Closed under the global context

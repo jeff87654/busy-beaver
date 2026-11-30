@@ -7,7 +7,11 @@ Found by loader3229.  The blank-tape run halts; the Coq development in
 
 The score bound formalised here is
 
-    f_(omega+3)(21) < sigma .
+    f_omega3(21) < sigma ,
+
+with Knuth-arrow functions `f_omega`, ..., `f_omega3` (below); in the
+fast-growing hierarchy this gives f_(omega+3)(21) < sigma (`FGH_BB74.bb74_fgh`
+in the repository's [`FGH/`](../FGH/README.md) directory).
 
 ## Transition table
 
@@ -102,9 +106,13 @@ nonzero cells.  Hence `sigma = 2*mfin + 7`, proved via `final_cells_count` and
 and proves `round x > f_omega x` for `x >= 1`, where
 `f_omega x = 2 ↑^(x+1) (x+3)`.  Define
 
-    f_omega1 n = f_omega^n n        = f_(omega+1)(n)
-    f_omega2 n = f_omega1^n n       = f_(omega+2)(n)
-    f_omega3 n = f_omega2^n n       = f_(omega+3)(n) .
+    f_omega1 n = f_omega^n n
+    f_omega2 n = f_omega1^n n
+    f_omega3 n = f_omega2^n n .
+
+These are Knuth-arrow functions, not the fast-growing hierarchy's f_(omega+k);
+since `f_omega(n)` is at least the FGH's f_omega(n) for n >= 4, each
+`f_omegak` is at least the FGH's f_(omega+k) there (`FGH_Fk.FGH_le_Fk`).
 
 Write `achain j = next^j(m1)`, so `achain 2 = m3` and
 `gamma(achain j) = achain (2 * achain j + 3)`.  The formalised chain is:

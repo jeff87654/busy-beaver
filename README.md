@@ -42,9 +42,14 @@ notebook: only what is proved here counts.
 | [**BB(34)**](#bb342) | [hydra34](BB34_2/hydra34.md) | f_(ω↑↑6)(4) < N | Argon | 2026&#8209;11&#8209;13 |
 | [**BB(4,3)**](#bb43) | [write-up](BB43/1RB1RD1LC_2LB1RB1LC_1RZ1LA1LD_0RB2RA2RD.md) | f_4^3(2^94) < σ < f_4^3(2^96 + 6) | Kropitz | 2026&#8209;10&#8209;17 |
 | [**BB(5,3)**](#bb53) | [53-Main](BB53/1RB1LC1RA_1LA2LC1RB_1LB1LD2LC_2RE2LD1RA_1RZ2RE1RB.md) | f_ω(f_ω(7)) < σ | Argon | 2026&#8209;11&#8209;13 |
+| [**BB(7,3)**](#bb73) | [write-up](BB73/2RD1LE2RA_0LE2LE2RB_1RF1RC2RB_0RC0LG1LD_1RC2LE1LG_1RG0LA1RZ_1LD2RA2LG.md) | f_(ω+1)(11) < σ | loader3229 | 2026&#8209;11&#8209;29 |
+| [**BB(8,3)**](#bb83) | [write-up](BB83/2LH1LE2RA_0LE2LE2RB_1RF1RC2RB_0RC0LD0RH_1RC2LE1LG_0LA0LD1RZ_1LD2RA2LG_2RD1LF1LG.md) | f_(ω+1)^3(f_ω^3(14)) < σ | loader3229 | 2026&#8209;11&#8209;29 |
 | [**BB(3,4)**](#bb34) | [write-up](BB34/1RB3LB1RZ2RA_2LC3RB1LC2RA_3RB1LB3LC2RC.md) | f_16(2) < σ < f_16(3) | Kropitz | 2026&#8209;11&#8209;08 |
 | [**BB(4,4)**](#bb44) | [44-B](BB44/1RB2LC3RA1RZ_2RC3LB2LB0LC_1LB2RC3RA1LD_2RC1LC3RD2LD.md) | f_ω(f_2(f_4(f_5(f_4(f_3(64)))))) < σ | Argon (Coq: this project) | 2026&#8209;11&#8209;13 |
 | [**BB(5,4)**](#bb54) | [54-L](BB54/1RB3LC1LD2RA_2RC1RZ2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE.md) | f_(ω+1)(65536) < σ | Argon | 2026&#8209;11&#8209;13 |
+| [**BB(6,4)**](#bb64) | [write-up](BB64/1RB3LC1LD2RA_2RC1RF2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE_0LC0LB0LD1RZ.md) | f_(ω+1)^4(65536) < σ | loader3229 | 2026&#8209;11&#8209;29 |
+| [**BB(7,4)**](#bb74) | [write-up](BB74/3RD1LE2RA1LF_0LE2LE2RB2RD_1RF1RC2RB0LB_0RC0LD3RC2RA_1RC2LE1LG2RF_0LA0LD3LG1RZ_1LD2RA2LG0RB.md) | f_(ω+3)(21) < σ | loader3229 | 2026&#8209;11&#8209;29 |
+| [**BB(3,5)**](#bb35) | [write-up](BB35/1RB3LB4LC2RA4LB_2LC3RB1LC2RA1RZ_3RB1LB3LC2RC4LC.md) | f_ω(2↑^15 5) < σ | Racheline | 2026&#8209;11&#8209;29 |
 
 Each row label links to the entry's record under [Entry details](#entry-details): the machine string, the full
 statement, the theorem names, how it is checked and the credit. The machine name links to its write-up. σ and N
@@ -414,6 +419,34 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
 - **Found by:** Argon (machine and Coq proof, 2026-11-09), a 3-symbol version of Kropitz's BB(3,4) engine; probe and packaging here; the FGH restatement and the comparison with BB(4,3) by this project (2026-11-13)
 - **Added:** 2026-11-13
 
+#### BB(7,3)
+
+[write-up](BB73/2RD1LE2RA_0LE2LE2RB_1RF1RC2RB_0RC0LG1LD_1RC2LE1LG_1RG0LA1RZ_1LD2RA2LG.md)
+
+```
+2RD1LE2RA_0LE2LE2RB_1RF1RC2RB_0RC0LG1LD_1RC2LE1LG_1RG0LA1RZ_1LD2RA2LG
+```
+
+- **Proved (Coq):** σ = 2·mfin + 5 with mfin = round^12(1) (`bb73_main`); F_1(11) < σ with F_1(n) = F^n(n), F(n) = 2↑^(n+1)(n+3) (`f_omega1`, `f_omega` of the files, Knuth-arrow functions, not the FGH's); in the fast-growing hierarchy f_(ω+1)(11) < σ (`bb73_fgh`, in [`FGH/`](FGH/README.md)); σ is counted from the explicit final tape (`final_cells_count`). The wiki's Champions page (read 2026-11-29) leaves the BB(7,3) row empty; its BB(6,3) machine (roromachine14, runtime > f_(ω+1)(10↑↑↑5), not independently verified) would give a larger bound for BB(7,3) and is not compared here (not yet reviewed by the bbchallenge community)
+- **Main theorems:** `bb73_halts`, `reaches_final`, `final_halted`, `final_cells_count`, `fomega1_lt_sigma`, `bb73_main`, `bb73_fgh`
+- **Checked:** CI `bb73`, `fgh`
+- **Found by:** loader3229 (machine, 2026-11-17); Coq proof by Hunyuan Hy4 (an AI model), contributed by loader3229 (#72); reviewed and packaged here, the FGH statement by this project (2026-11-29)
+- **Added:** 2026-11-29 (files in #72, 2026-11-21)
+
+#### BB(8,3)
+
+[write-up](BB83/2LH1LE2RA_0LE2LE2RB_1RF1RC2RB_0RC0LD0RH_1RC2LE1LG_0LA0LD1RZ_1LD2RA2LG_2RD1LF1LG.md)
+
+```
+2LH1LE2RA_0LE2LE2RB_1RF1RC2RB_0RC0LD0RH_1RC2LE1LG_0LA0LD1RZ_1LD2RA2LG_2RD1LF1LG
+```
+
+- **Proved (Coq):** σ = 2·mfin + 7 (`bb83_main`); F_1^3(F^3(14)) < σ with F, F_1 as for BB(7,3) (Knuth-arrow functions); in the fast-growing hierarchy f_(ω+1)^3(f_ω^3(14)) < σ (`bb83_fgh`, in [`FGH/`](FGH/README.md)); σ is counted from the explicit final tape (`final_cells_count`). This is the wiki's BB(8,3) champion (Champions page, read 2026-11-29: runtime > f_(ω+1)^3(f_ω^3(14)), "Claimed analysis by Hunyuan", not independently verified), and the Coq proof confirms that bound for σ (not yet reviewed by the bbchallenge community)
+- **Main theorems:** `bb83_halts`, `reaches_final`, `final_halted`, `final_cells_count`, `fomega1_iter3_lt_sigma`, `bb83_main`, `bb83_fgh`
+- **Checked:** CI `bb83`, `fgh`
+- **Found by:** loader3229 (machine, Nov 2026, a refinement of the BB(7,3) machine); Coq proof by Hunyuan Hy4 (an AI model), contributed by loader3229 (#72); reviewed and packaged here, the FGH statement by this project (2026-11-29)
+- **Added:** 2026-11-29 (files in #72, 2026-11-21)
+
 #### BB(3,4)
 
 [write-up](BB34/1RB3LB1RZ2RA_2LC3RB1LC2RA_3RB1LB3LC2RC.md)
@@ -456,6 +489,48 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
 - **Found by:** Argon (machine and Coq proof, 2026-11-09), on Kropitz's BB(3,4) engine; probe and packaging here; the upper bound for Jacobzheng's machine and the comparison by this project (2026-11-13)
 - **Added:** 2026-11-13
 
+#### BB(6,4)
+
+[write-up](BB64/1RB3LC1LD2RA_2RC1RF2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE_0LC0LB0LD1RZ.md)
+
+```
+1RB3LC1LD2RA_2RC1RF2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE_0LC0LB0LD1RZ
+```
+
+- **Proved (Coq):** F_1^4(65536) < σ with F_1(n) = F^n(n), F(n) = 2↑^(n+1)(n+3) (`sigma_beats_four_f_omega1`; Knuth-arrow functions); in the fast-growing hierarchy f_(ω+1)^4(65536) < σ (`bb64_fgh_four`, in [`BB64/verify/`](BB64/verify/), with copies of `FGH/Ord.v` and `FGH/KnuthFGH.v`); σ = 2·m4 + k4 + 5 is counted from the explicit final tape (`final_cells_count`). The machine is 54-L (the BB(5,4) entry) with B1 = `1RF` and one new state F; on paper its σ is above 54-L's (not a Coq comparison). The wiki's Champions page (read 2026-11-29) does not list it; it lists a BB(6,4) machine by roromachine14 (runtime > f_(ω+1)^6(f_ω^14(16)), not independently verified), which is not compared here (not yet reviewed by the bbchallenge community)
+- **Main theorems:** `bb64_halts`, `reaches_c_final`, `c_final_halted`, `final_cells_count`, `bb64_score_main`, `sigma_beats_four_f_omega1`, `bb64_fgh_four`
+- **Checked:** CI `bb64`
+- **Found by:** loader3229 (machine, 2026-11-17, on Argon's 54-L); Coq proof by Hunyuan Hy4 (an AI model), contributed by loader3229 (#72); reviewed and packaged here
+- **Added:** 2026-11-29 (files in #72, 2026-11-21)
+
+#### BB(7,4)
+
+[write-up](BB74/3RD1LE2RA1LF_0LE2LE2RB2RD_1RF1RC2RB0LB_0RC0LD3RC2RA_1RC2LE1LG2RF_0LA0LD3LG1RZ_1LD2RA2LG0RB.md)
+
+```
+3RD1LE2RA1LF_0LE2LE2RB2RD_1RF1RC2RB0LB_0RC0LD3RC2RA_1RC2LE1LG2RF_0LA0LD3LG1RZ_1LD2RA2LG0RB
+```
+
+- **Proved (Coq):** σ = 2·mfin + 7 (`bb74_main`); F_3(21) < σ with F_0(n) = 2↑^(n+1)(n+3) and F_(k+1)(n) = F_k^n(n) (`f_omega`, ..., `f_omega3` of the files, Knuth-arrow functions); in the fast-growing hierarchy f_(ω+3)(21) < σ (`bb74_fgh`, in [`FGH/`](FGH/README.md)); σ is counted from the explicit final tape (`final_cells_count`). This is the wiki's BB(7,4) champion (Champions page, read 2026-11-29: runtime > f_(ω+3)(21), "Claimed analysis by Hunyuan", not independently verified), and the Coq proof confirms that bound for σ (not yet reviewed by the bbchallenge community)
+- **Main theorems:** `bb74_halts`, `reaches_final`, `final_halted`, `final_cells_count`, `fomega3_21_lt_sigma`, `bb74_main`, `bb74_fgh`
+- **Checked:** CI `bb74`, `fgh`
+- **Found by:** loader3229 (machine, Nov 2026); Coq proof by Hunyuan Hy4 (an AI model), contributed by loader3229 (#72); reviewed and packaged here, the FGH statement by this project (2026-11-29)
+- **Added:** 2026-11-29 (files in #72, 2026-11-21)
+
+#### BB(3,5)
+
+[write-up](BB35/1RB3LB4LC2RA4LB_2LC3RB1LC2RA1RZ_3RB1LB3LC2RC4LC.md)
+
+```
+1RB3LB4LC2RA4LB_2LC3RB1LC2RA1RZ_3RB1LB3LC2RC4LC
+```
+
+- **Proved (Coq):** σ = 2↑^0(2↑^1(…(2↑^(2g+15) 4)…)) exactly, with 2g + 4 = 2↑^15 5 (`sigma_closed`); F(2↑^15 5) < σ with F(n) = 2↑^(n+1)(n+3) (`fomega_lt_sigma`; a Knuth-arrow function); in the fast-growing hierarchy f_ω(2↑^15 5) < σ (`bb35_fgh`, in [`FGH/`](FGH/README.md)); σ is counted from the explicit final tape (`final_cells_count`). The wiki's BB(3,5) page lists this machine with a runtime > f_ω(2↑^15 5); the Champions page (read 2026-11-29) lists a newer BB(3,5) machine by roromachine14 (runtime > f_ω^4(2↑^4 4), not independently verified), which is not compared here (not yet reviewed by the bbchallenge community)
+- **Main theorems:** `bb35_halts`, `reaches_final`, `final_halted`, `final_cells_count`, `sigma_closed`, `fomega_lt_sigma`, `bb35_main`, `bb35_fgh`
+- **Checked:** CI `bb35`, `fgh`
+- **Found by:** Racheline (machine, 2024, from the BB(3,4) champion); Coq proof by MiniMax (an AI model), contributed by loader3229 (#72); reviewed and packaged here, the FGH statement by this project (2026-11-29)
+- **Added:** 2026-11-29 (files in #72, 2026-11-21)
+
 ### Notes
 
 - σ is the score: the number of ones on the tape after the halting transition. Where the halting transition is read
@@ -464,9 +539,10 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
   `1RZ` read on a 1, so σ = N. The hydra machines hydra29 to hydra34
   halt on B0 = `---` read on a 0, so σ = N or N + 1 by convention; their bounds are on N, so they hold for σ
   either way (their strings use the characters after Z as state names, and in hydra30, hydra32 and hydra34 `Z` is an
-  ordinary state, the 26th). Each write-up's "Main facts" table says which. For the multi-symbol entries BB(5,3), BB(3,4), BB(4,4) and
-  BB(5,4), σ is the number of nonzero symbols after the halting transition `1RZ` (read on a 0 for 53-Main, on a 2 for
-  BB(3,4), on a 3 for 44-B, on a 1 for 54-L; the previous entries 44-C, loader3229's and Jacobzheng's read a 2, a 2 and
+  ordinary state, the 26th). Each write-up's "Main facts" table says which. For the multi-symbol entries BB(5,3), BB(7,3), BB(8,3), BB(3,4), BB(4,4),
+  BB(5,4), BB(6,4), BB(7,4) and BB(3,5), σ is the number of nonzero symbols after the halting transition `1RZ` (read on
+  a 0 for 53-Main, on a 2 for BB(7,3), BB(8,3) and BB(3,4), on a 3 for 44-B, BB(6,4) and BB(7,4), on a 1 for 54-L, on a 4
+  for BB(3,5); the previous entries 44-C, loader3229's and Jacobzheng's read a 2, a 2 and
   a 3), counted from the explicit final tape, as for BB(4,3); for 44-B, 44-A and 44-C this count is a theorem about the
   halting configuration (`c_final_nonzero`, `sigma_is_score`).
 - Rows not in the table: BB(n + k) ≥ BB(n) + k (the standard fact BB(n + 1) ≥ BB(n) + 1: redirect the halting
@@ -478,10 +554,12 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
   f_(ω·2)(n) = f_(ω+n)(n) (`f_w2`; R18a's, J16_w2's, J17_champ's, J18_w2_C's, R18c's, J19_sq's and J20_cube's files use the same definitions); f_(ω·(a+1))(n) = f_(ω·a+n)(n) and f_(ω²)(n) = f_(ω·n)(n) (`f_wa`, `f_wsq` in `BB_FGH_wa.v`, B21's and W2PR's `verify_w2/`); for the hydra machines (BB29–BB34), f_α for all α < ε₀ with the standard fundamental
   sequences (`Ord.v` in their `verify/` directories), and ω↑↑k = ω^ω^…^ω (k omegas). a ↑^k b is Knuth's up-arrow, and Graham's sequence is graham(0) = 4,
   graham(n + 1) = 3↑^graham(n) 3 (Q9's `graham`), so graham(64) is Graham's number.
-  The FGH statements of the multi-symbol entries (BB(4,3), BB(5,3), BB(3,4), BB(4,4), BB(5,4)) use the same `Ord.v`
+  The FGH statements of the multi-symbol entries (BB(4,3), BB(5,3), BB(7,3), BB(8,3), BB(3,4), BB(4,4), BB(5,4),
+  BB(6,4), BB(7,4), BB(3,5)) use the same `Ord.v`
   (f_k = `FGH (ofin k)`, f_ω = `FGH omega`, f_(ω+1) = `FGH (osucc omega)`); [`FGH/KnuthFGH.v`](FGH/KnuthFGH.v) relates
-  Knuth's arrows to them (2↑^k x ≤ f_(k+1)(x), and f_(k+1)(x) ≤ 2↑^k(3x) for x ≥ 4), and the arrow statements of those
-  entries stay in their details blocks.
+  Knuth's arrows to them (2↑^k x ≤ f_(k+1)(x), and f_(k+1)(x) ≤ 2↑^k(3x) for x ≥ 4), [`FGH/FGH_Fk.v`](FGH/FGH_Fk.v)
+  lifts that to f_(ω+k)(y) ≤ F_k(y) for y ≥ 4, for the Knuth-arrow F_0(n) = 2↑^(n+1)(n+3) and F_(k+1)(n) = F_k^n(n),
+  and the arrow statements of those entries stay in their details blocks.
 - Comparisons, in Coq: K1, K2 and K3 are above champ_231's exact score (`k1_beats_champ231`, from champ_231's own definitions `U`, `W`); champ_231 and champ_232 are above the May 2025 BB(7) champion's score 3·(2↑^13 3) + 22 (our analysis
   of that machine, on paper) and the wiki's lower bound 2↑^11 (2↑^11 3); M8 beats champ35's and fw2's exact scores;
   h003 is above M8's Coq upper bound; n1 beats Racheline's 2024 BB(10) champion against that machine's Coq-proved exact score; M11b is above n1's Coq upper bound; C4 is above M11b's exact score (`beats_M11b`, `beats_M11b_score`: M11b's Coq upper bound) and above M12's exact score (`beats_M12_exact`, `beats_M12_score`: an upper bound on M12 from its own definitions); P12 (BB(12)) is above C4's exact score + 1 (`beats_C4_exact`, `beats_C4_score`: an upper bound on C4 from its own definitions), so above BB(11) + 1 as given by C4; M13_19 is above M13b's exact score and M14_fw3 above M14_31's (`beats_M13b_exact`, `beats_M14_31_exact`: Coq upper bounds on those scores, proved from the older machines' own definitions); M14_fw3x4 is above M14_fw3's exact score (`beats_M14_fw3_exact`, `beats_M14_fw3_all`: Neon's file proves M14_fw3's exact count at most f_(ω+3)(f_ω(13)) from its own definitions, and `M14_fw3_score_agrees` identifies that count with the published one); T12a (the previous BB(12) entry, kept in `BB12/`) beats n1's exact score; R18a's proved bound is above J19's and M18_229round's proved bounds (`beats_J19`, `beats_M18_229`); M14_31's is above M14d_18's (`beats_M14d_18`), J15_fw13's above M14_31's (`beats_M14_31`), J16_w2's above J15_fw13's, M14_31's, M16_C's and M17_B's (`beats_J15`, `beats_M14_31`, `beats_M16_C`, `beats_M17_B`), and J18_w2_C's above R18a's and J16_w2's (`beats_R18a`, `beats_J16`); J17_champ, R18c, J19_sq and J20_cube are above the exact scores of the machines they replace (`beats_J16_exact`: BB(16) + 1 = J16_w2 + 1; `beats_J18C_exact` and `beats_J17_exact`: J18_w2_C and BB(17) + 1; `beats_R18c_exact` and `beats_J20_exact`: BB(18) + 1 and J20; `beats_J19sq_exact`: BB(19) + 1), by upper bounds on those scores proved from the older machines' own definitions with the generic bounds of `JZ_UB.v`; besides its own bound, each one's `sigma_lower_bound` also states the replaced entry's proved bound; the following compare proved lower bounds; 44-B (BB(4,4)) is above the exact scores of 44-A and 44-C
@@ -551,11 +629,15 @@ BB(34) with 2 symbols; its directory is [`BB34_2/`](BB34_2/README.md), since `BB
   were written by MiniMax (an AI model) and contributed by loader3229
   (#48); they were reviewed, re-built and packaged here (CI jobs, `bb54_halts`). Their machines are by Pavel Kropitz
   (analysed by Shawn Ligocki), loader3229 and Jacobzheng, all listed on the bbchallenge wiki's Champions page when they were added.
+  The BB(3,5), BB(6,4), BB(7,3), BB(7,4) and BB(8,3) entries were contributed by loader3229 (#72): the Coq proof of
+  Racheline's BB(3,5) machine was written by MiniMax, and the BB(6,4), BB(7,3), BB(7,4) and BB(8,3) machines were found
+  by loader3229, with Coq proofs written by Hunyuan Hy4 (AI models); they were reviewed, re-built and packaged here (CI
+  jobs, probes of the score count, and the FGH statements of BB(3,5), BB(7,3), BB(7,4) and BB(8,3) in `FGH/`).
 - Each directory has a README with the entry's files, its full list of theorems and how to build it:
   [BB7](BB7/README.md), [BB8](BB8/README.md), [BB9](BB9/README.md), [BB10](BB10/README.md),
   [BB11](BB11/README.md), [BB12](BB12/README.md), [BB13](BB13/README.md), [BB14](BB14/README.md), [BB15](BB15/README.md), [BB16](BB16/README.md), [BB17](BB17/README.md), [BB18](BB18/README.md), [BB19](BB19/README.md), [BB20](BB20/README.md), [BB21](BB21/README.md), [BB25](BB25/README.md), [BB29](BB29/README.md), [BB30](BB30/README.md),
-  [BB31](BB31/README.md), [BB32](BB32/README.md), [BB33](BB33/README.md), [BB34_2](BB34_2/README.md) (34 states, 2 symbols), [BB43](BB43/README.md), [BB53](BB53/README.md), [BB34](BB34/README.md), [BB44](BB44/README.md),
-  [BB54](BB54/README.md), [FGH](FGH/README.md) (the multi-symbol entries in FGH notation), [PA](PA/README.md), [ZF](ZF/README.md).
+  [BB31](BB31/README.md), [BB32](BB32/README.md), [BB33](BB33/README.md), [BB34_2](BB34_2/README.md) (34 states, 2 symbols), [BB43](BB43/README.md), [BB53](BB53/README.md), [BB73](BB73/README.md), [BB83](BB83/README.md), [BB34](BB34/README.md), [BB44](BB44/README.md),
+  [BB54](BB54/README.md), [BB64](BB64/README.md), [BB74](BB74/README.md), [BB35](BB35/README.md), [FGH](FGH/README.md) (the multi-symbol entries in FGH notation), [PA](PA/README.md), [ZF](ZF/README.md).
 
 ## Consistency machines
 
@@ -611,7 +693,8 @@ elsewhere point at these paths.
 
 ## Layout and CI
 
-- `BBn/`: one directory per number of states (`BB43/`, `BB53/`: 4 and 5 states, 3 symbols; `BB34/`, `BB44/`, `BB54/`: 3, 4 and 5 states, 4 symbols;
+- `BBn/`: one directory per number of states (`BB43/`, `BB53/`, `BB73/`, `BB83/`: 4, 5, 7 and 8 states, 3 symbols;
+  `BB34/`, `BB44/`, `BB54/`, `BB64/`, `BB74/`: 3 to 7 states, 4 symbols; `BB35/`: 3 states, 5 symbols;
   `BB34_2/`: 34 states, 2 symbols). In each: the write-ups
   (`<machine string>.md`, older ones `.txt`), `verify*/` (Coq, on [busycoq](https://github.com/meithecatte/busycoq)
   at commit `bd2e36f` with Coq 8.20.1, unless the README says otherwise), `tools/` (independent simulators that

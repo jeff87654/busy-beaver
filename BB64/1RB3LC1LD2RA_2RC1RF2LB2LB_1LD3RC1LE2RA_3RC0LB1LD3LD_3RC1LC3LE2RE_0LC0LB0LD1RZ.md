@@ -16,7 +16,7 @@ in Coq, axiom-free (see [`verify/`](verify/)).
 
 ## Origin
 
-The machine is the BB(5,4) champion **54-L**
+The machine is **54-L** (Argon's machine, the BB(5,4) entry of this repository)
 
     1RB3LC1LD2RA_2RC1RZ2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE
 
@@ -91,8 +91,8 @@ proved in two stages:
 * `BB64_bound.sigma_beats_four_f_omega1` proves the Knuth-arrow version
   `f_omega1^4(2^16) < sigma`, where `f_omega1 n = f_omega^n(n)`;
 * `FGH_BB64.bb64_fgh_four` bridges `f_omega1` to the genuine fast-growing
-  hierarchy (via the bundled `FGH/` library, `fw_le_F`) and proves the exact
-  statement `Nat.iter 4 (FGH (osucc omega)) (2^16) < sigma`.
+  hierarchy (via the bundled `fgh/` library, byte-identical copies of the repository's `FGH/Ord.v` and
+  `FGH/KnuthFGH.v`, and its `fw_le_F`) and proves `Nat.iter 4 (FGH (osucc omega)) (2^16) < sigma`.
 
 Note `f_omega1 n = f_ω^n(n)` is a *Knuth-arrow* upper bound for the FGH
 `f_(ω+1)(n) = f_ω^n(n)` at these arguments (the Knuth `f_ω` dominates the FGH

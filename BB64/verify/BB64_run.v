@@ -1,7 +1,7 @@
 (** * Complete halting trajectory and exact final tape of the BB(6,4) machine
       1RB3LC1LD2RA_2RC1RF2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE_0LC0LB0LD1RZ
 
-    This machine is the 54-L BB(5,4) champion with the halting transition
+    This machine is 54-L (the BB(5,4) entry of this repository) with the halting transition
     B1 = 1RZ replaced by B1 = 1RF and an extra state F.  Hence every macro
     step of 54-L up to its halting configuration applies verbatim here; only
     the last transition is replaced by four further rounds:

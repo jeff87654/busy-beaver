@@ -1,9 +1,9 @@
-# 1RB3LB4LC2RA4LB_2LC3RB1LC2RA1RZ_3RB1LB3LC2RC4LC (BB(3,5) champion)
+# 1RB3LB4LC2RA4LB_2LC3RB1LC2RA1RZ_3RB1LB3LC2RC4LC (BB(3,5))
 
-Source: the BB(3,5) champion, listed on the Busy Beaver Wiki
-(<https://busybeaverwiki.org/index.php?title=BB(3,5)>); the machine was found by
-S. Ligocki / M. Marx, and the runtime bound `> f_ω(2 ↑^15 5)` quoted there is marked
-*"Not independently verified"*.  This file restates the mathematics of the run; the Coq
+Source: the machine was constructed by Racheline in 2024 from the BB(3,4) champion; the bbchallenge wiki's
+[BB(3,5)](https://wiki.bbchallenge.org/wiki/BB(3,5)) page lists it, with a runtime above `f_ω(2 ↑^15 5)` (read
+2026-11-29; the wiki's [Champions](https://wiki.bbchallenge.org/wiki/Champions) page now lists a different BB(3,5)
+machine, by roromachine14, as not independently verified).  This file restates the mathematics of the run; the Coq
 development in [verify/](verify/) follows it and is machine-checked.
 
     0    1    2    3    4
@@ -72,7 +72,7 @@ with `mfin = desc (K+12) 0` the value of the "m" parameter at the end of the rul
 
         B(k+1, 0, m) 2  →  B(k+1+2m, 0, 0) 4 .
 
-   In the notation of the original request: `B(k,0,m) 2 → B(k+2m+1,0,0) 4`.
+   With `k` in place of `k+1`: `B(k,0,m) 2 → B(k+2m+1,0,0) 4`.
 
 4. **Rule 2** (`BB35_rules.v`, `rule2`): the head is in state `A` on the 4; `A4 = 4LB`
    writes a 4 and moves left, Corollary 2 turns the `2m+1` threes into `2m+1` ones, and the
@@ -81,7 +81,7 @@ with `mfin = desc (K+12) 0` the value of the "m" parameter at the end of the rul
 
         B(k+2, 0, m) 4  →  B(k+1, 2m+2, 0) 4 .
 
-   In the notation of the original request: `B(k,0,m) 4 → B(k-1,2m+2,0) 4` (for `k ≥ 2`).
+   With `k` in place of `k+2`: `B(k,0,m) 4 → B(k-1,2m+2,0) 4` (for `k ≥ 2`).
    Each application of rule 2 is followed by one application of Theorem 3 (the descent),
    which is what makes the `m` parameter grow; after `N` applications the machine is in
    `B(1, 0, desc N m) 4` (`desc` in `BB35_run.v`).
@@ -120,15 +120,14 @@ twice that term, so
 
 ### Comparison with `f_ω(2 ↑^15 5)`
 
-The Busy Beaver wiki quotes the **runtime** of the champion as `> f_ω(2 ↑^15 5)` with
-`f_ω` the omega-th element of the fast-growing hierarchy in Wainer's normalisation
-(`F_0(n) = n+3`, `F_(k+1)(n) = F_k^(n+3)(n)`, `F_ω(n) = F_n(n)`).  The arrow normal form of
-that function is
+The bbchallenge wiki gives the **runtime** of this machine as `> f_ω(2 ↑^15 5)`, with `f_ω` of the fast-growing
+hierarchy.  The development works with the Knuth-arrow function
 
-    f_ω(n)  =  2 ↑^(n+1) (n+3)         (BB35_score.v, `f_omega`)
+    F(n)  =  2 ↑^(n+1) (n+3)         (BB35_score.v, `f_omega`)
 
-which **upper-bounds** `F_n(n)`, so every inequality proved with it also holds for the
-hierarchy's own value.  With `n = K = 2 ↑^15 5` this is
+which is not the FGH's `f_ω` but is at least `f_ω(n)` for `n ≥ 4` (`KnuthFGH.fw_le_F` in
+[`../FGH/`](../FGH/README.md), where `FGH_BB35.bb35_fgh` restates the bound with the FGH's `f_ω`).  Below, `f_ω`
+stands for `F`.  With `n = K = 2 ↑^15 5` this is
 
     f_ω(K)  =  2 ↑^(K+1) (K+3)  =  2 ↑^(2g+5) (2g+7)        (g = g_15^3(0)).
 
@@ -167,8 +166,6 @@ symbolic from beginning to end (`g15` is sealed, `knuth 15 2 5` is never evaluat
 
 **Not proved here.**
 
-- the *runtime* bound of the wiki (`> f_ω(2 ↑^15 5)` steps).  The proof above bounds the
-  **space** (σ), which is what was asked for; the runtime is a different quantity and is
-  not counted by the development (the steps of the macro phases are not enumerated).
-- the claim that `2 ↑^15 5` is the exact optimum for the runtime of any 3-state, 5-symbol
-  machine; that is an open question.
+- the number of steps is not counted by the development (the steps of the macro phases are not enumerated). Since
+  each step adds at most one nonzero cell, the number of steps is at least σ, so (on paper) the bound on σ also gives
+  the wiki's runtime bound `> f_ω(2 ↑^15 5)`.

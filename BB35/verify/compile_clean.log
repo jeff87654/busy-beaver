@@ -1,14 +1,16 @@
+# From-scratch build of BB35/verify after the PR #72 follow-up, 2026-11-29: Coq 8.20.1 (Coq Platform 2025.01), Windows 11,
+# shared machine (wall-clock times, total=110 s in all); busycoq bd2e36f.  Command: BUSYCOQ=<busycoq>/verify ./compile_clean.sh; stderr was empty.
 == BB35.v ==
-   ok, 3 s
+   ok, 9 s
 == Individual35.v ==
-   ok, 3 s
+   ok, 8 s
 == BB35_rules.v ==
-   ok, 3 s
+   ok, 10 s
 == BB35_start.v ==
-   ok, 17 s
+   ok, 47 s
 == BB35_run.v ==
-   ok, 3 s
+   ok, 9 s
 == BB35_score.v ==
-   ok, 3 s
+   ok, 9 s
 COMPILE DONE
 probe: 35 of 35 theorems closed under the global context
