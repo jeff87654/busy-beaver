@@ -1,0 +1,217 @@
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+q9_table
+     : String.length q9_string = 62 /\
+       (forall (q : Q) (s : Sym),
+        tm (q, s) = parse_slot q9_string (st_idx q) (sym_idx s))
+q9_halts
+     : halts tm c0
+q9_halting_config
+     : exists (c : Q * tape) (N : nat),
+         c0 -->* c /\ halted tm c /\ ones c N /\ graham (arrow 3 3 3) < N
+q9_score
+     : forall (c : Q * tape) (N : nat),
+       c0 -->* c ->
+       halted tm c -> ones c N -> f_omega1 (f 4 (f 3 (f 2 8))) < N
+q9_score_arrow
+     : forall (c : Q * tape) (N : nat),
+       c0 -->* c -> halted tm c -> ones c N -> f_omega1 (arrow 3 3 3) < N
+q9_score_graham64
+     : forall (c : Q * tape) (N : nat),
+       c0 -->* c -> halted tm c -> ones c N -> graham 64 < N
+q9_score_graham333
+     : forall (c : Q * tape) (N : nat),
+       c0 -->* c -> halted tm c -> ones c N -> graham (arrow 3 3 3) < N
+tm =
+fun pat : Q * Sym =>
+match pat with
+| (A, 0) => Some (1, R, C)
+| (A, 1) | (B, 0) => Some (1, R, A)
+| (B, 1) => Some (0, R, G)
+| (C, 0) => Some (0, R, D)
+| (C, 1) => Some (0, L, H)
+| (D, 0) => Some (0, L, E)
+| (E, 0) => Some (0, L, F)
+| (E, 1) => Some (1, L, E)
+| (F, 0) => Some (1, R, B)
+| (F, 1) => Some (1, L, F)
+| (G, 1) => Some (0, R, A)
+| (H, 0) => Some (1, L, G)
+| (H, 1) => Some (0, L, I)
+| (I, 0) => Some (1, L, H)
+| (I, 1) => None
+| _ => Some (0, L, D)
+end
+     : TM
+ones =
+fun (c : Q * tape) (N : nat) =>
+exists (q : Q) (L R : list Sym) (s : Sym),
+  c = (q, (L *> const 0, s, R *> const 0)) /\
+  N = count1 L + sym_val s + count1 R
+     : Q * tape -> nat -> Prop
+
+Arguments ones c N%nat_scope
+count1 =
+fix count1 (xs : list Sym) : nat :=
+  match xs with
+  | []%list => 0
+  | (x :: t)%list => sym_val x + count1 t
+  end
+     : list Sym -> nat
+
+Arguments count1 xs%list_scope
+sym_val = fun s : Sym => match s with
+                         | 0 => 0
+                         | 1 => 1
+                         end
+     : Sym -> nat
+
+Arguments sym_val s%sym_scope
+iter =
+fix iter (X : Type) (n : nat) (g : X -> X) (x : X) {struct n} : X :=
+  match n with
+  | 0 => x
+  | S n' => g (iter X n' g x)
+  end
+     : forall {X : Type}, nat -> (X -> X) -> X -> X
+
+Arguments iter {X}%type_scope n%nat_scope g%function_scope x
+f =
+fix f (k : nat) : nat -> nat :=
+  match k with
+  | 0 => S
+  | S k' => fun n : nat => iter n (f k') n
+  end
+     : nat -> nat -> nat
+
+Arguments f (k _)%nat_scope
+f_omega = fun n : nat => f n n
+     : nat -> nat
+
+Arguments f_omega n%nat_scope
+f_omega1 = fun n : nat => iter n f_omega n
+     : nat -> nat
+
+Arguments f_omega1 n%nat_scope
+arrow =
+fix arrow (n a b : nat) {struct n} : nat :=
+  match n with
+  | 0 => a * b
+  | S n' => iter b (arrow n' a) 1
+  end
+     : nat -> nat -> nat -> nat
+
+Arguments arrow (n a b)%nat_scope
+graham =
+fix graham (n : nat) : nat :=
+  match n with
+  | 0 => 4
+  | S n' => arrow (graham n') 3 3
+  end
+     : nat -> nat
+
+Arguments graham n%nat_scope
+c0 = (q0, tape0)
+     : Q * tape
+tape0 = (const s0, s0, const s0)
+     : tape
+q9_string =
+String.String (Ascii.Ascii true false false false true true false false)
+  (String.String (Ascii.Ascii false true false false true false true false)
+     (String.String
+        (Ascii.Ascii true true false false false false true false)
+        (String.String
+           (Ascii.Ascii true false false false true true false false)
+           (String.String
+              (Ascii.Ascii false true false false true false true false)
+              (String.String
+                 (Ascii.Ascii true false false false false false true false)
+                 (String.String
+                    (Ascii.Ascii true true true true true false true false)
+                    (String.String
+                       (Ascii.Ascii true false false false true true false
+                          false)
+                       (String.String
+                          (Ascii.Ascii false true false false true false true
+                             false)
+                          (String.String
+                             (Ascii.Ascii true false false false false false
+                                true false)
+                             (String.String
+                                (Ascii.Ascii false false false false true
+                                   true false false)
+                                (String.String
+                                   (Ascii.Ascii false true false false true
+                                      false true false)
+                                   (String.String
+                                      (Ascii.Ascii true true true false false
+                                         false true false)
+                                      (String.String
+                                         (Ascii.Ascii true true true true
+                                            true false true false)
+                                         (String.String
+                                            (Ascii.Ascii false false false
+                                               false true true false false)
+                                            (String.String
+                                               (Ascii.Ascii false true false
+                                                 false true false true false)
+                                               (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false false true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false false true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false true false false true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true true false true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true false
+                                                 false)
+                                                 (String.String (...) (...)))))))))))))))))))))))
+     : String.string
+parse_slot =
+fun (str : String.string) (i j : nat) =>
+let k := 7 * i + 3 * j in
+match String.get k str with
+| Some a =>
+    match String.get (k + 1) str with
+    | Some b =>
+        match String.get (k + 2) str with
+        | Some c =>
+            match p_sym a with
+            | Some s =>
+                match p_dir b with
+                | Some d =>
+                    match p_st c with
+                    | Some q => Some (s, d, q)
+                    | None => None
+                    end
+                | None => None
+                end
+            | None => None
+            end
+        | None => None
+        end
+    | None => None
+    end
+| None => None
+end
+     : String.string -> nat -> nat -> option (Sym * dir * Q)
+
+Arguments parse_slot str%string_scope (i j)%nat_scope

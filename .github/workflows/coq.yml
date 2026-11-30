@@ -1,7 +1,7 @@
 name: Coq proofs
 
 # Builds busycoq at the pinned commit with Coq 8.20.1 and checks the proofs of each entry: BB8/verify, BB8/verify_m8,
-# BB9/verify_fw2 (stage 1), BB9/verify_c04, BB9/verify_f3, BB9/verify_c7, BB9/verify_h003, BB7/, BB7/kropitz, BB7/holdouts, BB11/verify (without the n1 comparison), BB12/verify_m12, BB12/verify_p12, BB13/, BB14/, BB15/, BB16/, BB17/, BB18/, BB19/, BB20/, BB21/, BB25/, BB29/ to BB33/, BB34_2/, BB43/, BB53/, BB34/, BB44/, BB54/, FGH/, PA/m238, PA/goldbach and ZF/. Not built here, because they take long
+# BB9/verify_fw2 (stage 1), BB9/verify_c04, BB9/verify_f3, BB9/verify_c7, BB9/verify_h003, BB9/verify_q9, BB7/, BB7/kropitz, BB7/holdouts, BB11/verify (without the n1 comparison), BB12/verify_m12, BB12/verify_p12, BB13/, BB14/, BB15/, BB16/, BB17/, BB18/, BB19/, BB20/, BB21/, BB25/, BB29/ to BB33/, BB34_2/, BB43/, BB53/, BB34/, BB44/, BB54/, FGH/, PA/m238, PA/goldbach and ZF/. Not built here, because they take long
 # (recorded local builds are in their directories): BB10/ (about 20 minutes), BB11/'s comparison with n1 (about 6 minutes), BB12/verify (about 3 hours) and stage 2 of
 # BB9/verify_fw2 (about 2 hours).
 #
@@ -41,6 +41,7 @@ jobs:
       bb9-f3: ${{ steps.f.outputs.bb9-f3 }}
       bb9-c7: ${{ steps.f.outputs.bb9-c7 }}
       bb9-h003: ${{ steps.f.outputs.bb9-h003 }}
+      bb9-q9: ${{ steps.f.outputs.bb9-q9 }}
       bb43: ${{ steps.f.outputs.bb43 }}
       bb34: ${{ steps.f.outputs.bb34 }}
       bb44: ${{ steps.f.outputs.bb44 }}
@@ -93,6 +94,9 @@ jobs:
               - '!**/*.md'
             bb9-h003:                     # self-contained build; port_check.sh and the Defs.v diff read the others
               - '{BB9/verify_h003/**,BB9/verify_c04/lib/{BB92,Individual92}.v,BB9/verify_f3/{dev/Abs,dev/Cascade,dev/Endgame,dev/Fin,dev/G_entry,dev/G_p14_0,dev/G_p14_1,dev/G_p14_2,dev/G_p14_3,dev/G_p14_4,dev/G_p14_5,dev/G_p20_0,dev/G_p20_1,dev/G_p20_2,dev/G_p20_3,dev/G_p20_4,dev/G_p20_5,dev/G_rules,dev/G_stop,dev/G_sub2,dev/G_sub3,dev/G_sub4,dev/G_sub5,dev/Lift,dev/Orbit,dev/Step,k31/K_e1,k31/K_e2,k31/K_rf,k31/K31_Abs,lib/BB112,lib/Individual112,score/Score,dev/G_end,k31/K_x,dev/CBtail,k31/K31_Mach,k31/K31_End}.v,BB9/verify_c7/{dev/G_pbab,dev/G_pbc,dev/KStep,dev/Ones,dev/Res,dev/Base,c7/Defs}.v,BB8/verify_m8/Defs.v}'
+              - '!**/*.md'
+            bb9-q9:                       # compares its lib/ copies with BB9/verify_c04/lib
+              - '{BB9/verify_q9/**,BB9/verify_c04/lib/{BB92,Individual92}.v}'
               - '!**/*.md'
             bb43:
               - 'BB43/**'
@@ -638,7 +642,7 @@ jobs:
   bb9-h003:
     needs: changes
     if: needs.changes.outputs.all == 'true' || needs.changes.outputs.bb9-h003 == 'true'
-    # BB9/verify_h003: the 9-state machine h003 (1RB0RA_1LC1LF_1RD0LB_1RA1LE_0LH0LC_1RG1LD_0RG0RF_0LI---_1RI1RC), the
+    # BB9/verify_h003: the 9-state machine h003 (1RB0RA_1LC1LF_1RD0LB_1RA1LE_0LH0LC_1RG1LD_0RG0RF_0LI---_1RI1RC), the previous
     # BB(9) entry: all 66 files from scratch, 4 coqc at a time, then the probe (six results closed under the global
     # context). The files reused from BB9/verify_c04, BB9/verify_f3 and BB9/verify_c7 are checked against them first
     # (port_check.sh). About 100 minutes (BB9/verify_f3's job, with the same longest files, took 99).
@@ -697,6 +701,54 @@ jobs:
             BB9/verify_h003/compile_ci.log
             BB9/verify_h003/probe.log
             BB9/verify_h003/_logs/
+
+  bb9-q9:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.bb9-q9 == 'true'
+    # BB9/verify_q9: Q9 1RC1RA_1RA0RG_0RD0LH_0LE0LD_0LF1LE_1RB1LF_0LD0RA_1LG0LI_1LH1RZ (Teruhashisama and Gemini), the
+    # BB(9) entry: halting, f_omega1 (3^^^3) < sigma and graham (3^^^3) < sigma. check.py compiles the 12 files in
+    # dependency stages, four at a time (a local clean build took about 3 minutes at two at a time), then the probe with
+    # seven closed theorems.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    container:
+      image: coqorg/coq:8.20.1
+      options: --user root
+    env:
+      BUSYCOQ_COMMIT: bd2e36f6aa204eb011742d2ca6c8741102b2e59e
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Put the image's opam switch on PATH; install git and python3
+        run: |
+          if ! command -v coqc >/dev/null; then
+            dirname "$(ls -d /home/coq/.opam/*/bin/coqc | head -1)" >> "$GITHUB_PATH"
+          fi
+          if ! command -v git >/dev/null || ! command -v python3 >/dev/null; then
+            apt-get update && apt-get install -y git python3
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Check the lib/ copies against BB9/verify_c04/lib
+        run: |
+          cmp BB9/verify_q9/lib/BB92.v BB9/verify_c04/lib/BB92.v
+          cmp BB9/verify_q9/lib/Individual92.v BB9/verify_c04/lib/Individual92.v
+          echo "BB9/verify_q9/lib: BB92.v and Individual92.v are byte-identical to BB9/verify_c04/lib"
+
+      - name: Build busycoq (pinned commit, only the files the proofs depend on)
+        run: |
+          git clone https://github.com/meithecatte/busycoq "$RUNNER_TEMP/busycoq"
+          cd "$RUNNER_TEMP/busycoq"
+          git checkout "$BUSYCOQ_COMMIT"
+          cd verify
+          coq_makefile -Q . BusyCoq -o Makefile.coq LibTactics.v Helper.v TM.v Compute.v Flip.v Permute.v Individual.v
+          make -f Makefile.coq Individual.vo Flip.vo
+
+      - name: Compile Q9 and run the probe
+        working-directory: BB9/verify_q9
+        run: BUSYCOQ="$RUNNER_TEMP/busycoq/verify" python3 check.py -j 4
 
   bb43:
     needs: changes
