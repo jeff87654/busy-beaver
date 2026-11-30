@@ -6,7 +6,11 @@ A 7-state, 3-symbol machine whose blank-tape run is a
 iterates the descent at ever larger levels.  The Coq development in
 [verify/](verify/) proves (axiom-free) that it halts, with
 
-    f_(omega+1)(11) < sigma .
+    f_omega1(11) < sigma ,
+
+with the Knuth-arrow functions `f_omega n = 2 ↑^(n+1) (n+3)` and
+`f_omega1 n = f_omega^n(n)`; in the fast-growing hierarchy this gives
+f_(omega+1)(11) < sigma (`FGH_BB73.bb73_fgh`, see the end of the score section).
 
 The transition table is
 
@@ -115,14 +119,15 @@ Knuth-inequalities (both machine-checked) imply
 where `f_omega(x) = 2 ↑^(x+1) (x+3)`.  Hence `round(x) > f_omega(x)` for
 `x >= 1`.  Also `round(1) > 11`, and `f_omega` is strictly increasing, so
 
-    round^12(1) > f_omega^11(11) = f_(omega+1)(11).
+    round^12(1) > f_omega^11(11) = f_omega1(11).
 
 Since `sigma = 2*mfin+5 > mfin`, the theorem `fomega1_lt_sigma` follows.
 
-This uses the Knuth-arrow normal form `f_omega(n) = 2 ↑^(n+1) (n+3)`, which
-is an upper bound for the usual fast-growing-hierarchy value `F_n(n)`; the
-certified inequality is therefore at least as strong as
-`F_(omega+1)(11) < sigma`.
+This uses the Knuth-arrow function `f_omega(n) = 2 ↑^(n+1) (n+3)`, not the
+fast-growing hierarchy's f_omega.  It is at least the FGH's f_omega(n) for
+n >= 4, so `f_omega1` is at least the FGH's f_(omega+1), and the certified
+inequality gives `f_(omega+1)(11) < sigma` in the FGH: `FGH_BB73.bb73_fgh` in
+the repository's [`FGH/`](../FGH/README.md) directory.
 
 ## Machine-checked statements
 

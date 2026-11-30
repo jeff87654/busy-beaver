@@ -1,13 +1,10 @@
-(** * Closed-form identities and FGH lower bounds for the new BB(5,4) champion:
-      1RB3LC1LD2RA_2RC1RZ2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE
+(** * Closed-form identities and the lower bound for the BB(6,4) machine
+      1RB3LC1LD2RA_2RC1RF2LB2LB_1LD3RC1LE2RA_3RC0LB1LD3LD_3RC1LC3LE2RE_0LC0LB0LD1RZ
+    (54-L, the BB(5,4) entry, with B1 = 1RF and a new state F).
 
-    Main certified theorems (zero axioms):
-      1. [sigma_beats_official_bb54]:
-           f_omega2 (knuth 4 2 (knuth 3 2 4)) < sigma
-         (strictly exceeds the refined upper bound of the official BB(5,4) wiki champion!)
-      2. [sigma_beats_f_omega1_65536]:
-           f_omega1 (2 ^ 16) < sigma
-         (certifies a full ordinal jump from f_omega^2 to f_{omega+1}(65536)!) *)
+    Main theorem: [sigma_beats_four_f_omega1] : f_omega1^4(2 ^ 16) < sigma, where
+    f_omega n = 2 ^(n+1) (n+3) is a Knuth-arrow function (not the FGH's f_omega) and
+    f_omega1 n = f_omega^n(n).  FGH_BB64.v restates it in the fast-growing hierarchy. *)
 
 From TM64 Require Import Individual64 BB64_rules BB64_run BB64_score.
 From Coq Require Import Lia PeanoNat.

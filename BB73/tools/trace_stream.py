@@ -1,5 +1,6 @@
 import sys
-sys.path.insert(0, 'C:/Users/Lenovo/.workbuddy/skills/tm-halting-proof/scripts')
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tm_lib import parse_machine
 
 M = '2RD1LE2RA_0LE2LE2RB_1RF1RC2RB_0RC0LG1LD_1RC2LE1LG_1RG0LA1RZ_1LD2RA2LG'

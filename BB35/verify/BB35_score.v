@@ -428,17 +428,14 @@ Proof.
       reflexivity.
 Qed.
 
-(** ** The fast-growing function at [omega].
+(** ** The Knuth-arrow function [f_omega].
 
-    The Busy Beaver wiki states the runtime of the BB(3,5) champion as
-    [> f_omega (2 ↑^15 5)], where [f_omega] is the omega-th element of the
-    fast-growing hierarchy (Wainer's convention [F_0(n) = n+3],
-    [F_{k+1}(n) = F_k^{n+3}(n)], [F_omega(n) = F_n(n)]).
-
-    We use the Knuth-arrow normal form of that function,
-    [f_omega n = 2 ↑^(n+1) (n+3)], which is an upper bound for [F_n(n)]
-    (the classical arrow/FGH correspondence), so every inequality proved with
-    it is also valid for the hierarchy's own value. *)
+    The bbchallenge wiki gives the runtime of this machine as
+    [> f_omega (2 ↑^15 5)], with [f_omega] of the fast-growing hierarchy.
+    Here [f_omega n = 2 ↑^(n+1) (n+3)] is a Knuth-arrow function, not the
+    FGH's f_omega; it is at least the FGH's f_omega(n) for n >= 4
+    ([KnuthFGH.fw_le_F] in the repository's FGH/ directory, where
+    [FGH_BB35.bb35_fgh] restates the bound below with the FGH's f_omega). *)
 Definition f_omega (n : nat) : nat := knuth (S n) 2 (n + 3).
 
 (** ** The score.

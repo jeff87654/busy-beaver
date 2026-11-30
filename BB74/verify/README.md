@@ -5,7 +5,10 @@ logical root `TM74`.  It proves, without axioms, that the machine halts from
 the blank tape and that its sigma score is `2*mfin+7`.  The score
 inequality formalised here is
 
-    f_omega3 21 < sigma        (f_omega3 = f_(omega+3)) .
+    f_omega3 21 < sigma ,
+
+for Knuth-arrow functions `f_omega`, ..., `f_omega3` (not the fast-growing hierarchy's; `../../FGH/FGH_BB74.v`
+restates the bound as `f_(omega+3)(21) < sigma` in the FGH).
 
 ## Main theorems
 
@@ -38,10 +41,10 @@ Supporting facts: `BB74_rules.B_rule`, `rule2`, `rule3a`, `rule3b`, `rule3c`,
 
 ## Check it
 
-    BUSYCOQ=D:/busycoq/verify ./compile_clean.sh
+    BUSYCOQ=/path/to/busycoq/verify ./compile_clean.sh
 
 The script compiles the six files in dependency order and then `probe.v`.
-Expected `probe.log`: the main statements *closed under the global context*
+Expected `probe.log`: 11 occurrences of `Closed under the global context`
 and no `Axioms:` line.
 
 `probe.v` checks by `vm_compute` that the Coq table `tm` equals the machine

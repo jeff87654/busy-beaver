@@ -71,11 +71,18 @@ Proof. intros [] []; vm_compute; reflexivity. Qed.
 Lemma c0_is_blank_A : c0 = (A, (Streams.const S0, S0, Streams.const S0)).
 Proof. reflexivity. Qed.
 
-(** The statements of the main results, for the record. *)
+(** The halting configuration and the cells counted by [sigma] (after the halting write). *)
+Print c_final.
+Print final_cells.
+Print sigma.
+
+(** The statements of the main results. *)
 Check bb83_halts.
 Check reaches_final.
 Check final_halted.
 Check fomega1_iter3_lt_sigma.
+Check final_cells_count.
+Check final_cells_all_nonblank.
 Check bb83_main.
 
 Print Assumptions underscores.
@@ -86,4 +93,6 @@ Print Assumptions bb83_halts.
 Print Assumptions reaches_final.
 Print Assumptions final_halted.
 Print Assumptions fomega1_iter3_lt_sigma.
+Print Assumptions final_cells_count.
+Print Assumptions final_cells_all_nonblank.
 Print Assumptions bb83_main.

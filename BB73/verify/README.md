@@ -2,7 +2,8 @@
 
 This is a Coq/busycoq development (Coq 8.20.1, busycoq commit `bd2e36f`) with
 logical root `TM73`.  It proves that the machine halts from the blank tape and
-that its sigma score exceeds `f_(omega+1)(11)`.
+that its sigma score exceeds `f_omega1(11)`, for the Knuth-arrow functions below
+(`../../FGH/FGH_BB73.v` restates this as `f_(omega+1)(11) < sigma` in the fast-growing hierarchy).
 
 ## Main theorems
 
@@ -37,10 +38,10 @@ Supporting facts: `BB73_rules.B_rule` (the BB34-style Ackermann descent),
 
 ## Check it
 
-    BUSYCOQ=D:/busycoq/verify ./compile_clean.sh
+    BUSYCOQ=/path/to/busycoq/verify ./compile_clean.sh
 
 The script compiles the six files in dependency order and then `probe.v`.
-Expected `probe.log`: 9 occurrences of `Closed under the global context` and
+Expected `probe.log`: 11 occurrences of `Closed under the global context` and
 no `Axioms:` line.
 
 `probe.v` checks by `vm_compute` that the Coq table `tm` equals the machine

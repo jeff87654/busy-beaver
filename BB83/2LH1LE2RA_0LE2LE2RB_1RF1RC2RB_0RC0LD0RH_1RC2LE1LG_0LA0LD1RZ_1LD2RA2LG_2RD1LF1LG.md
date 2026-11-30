@@ -1,6 +1,6 @@
 # 2LH1LE2RA_0LE2LE2RB_1RF1RC2RB_0RC0LD0RH_1RC2LE1LG_0LA0LD1RZ_1LD2RA2LG_2RD1LF1LG (BB(8,3))
 
-Found by loader3229 as an 8-state refinement of the BB(7,3) champion.  The
+Found by loader3229 as an 8-state refinement of the BB(7,3) machine in `../BB73/`.  The
 blank-tape run halts; the Coq development in [verify/](verify/) proves this
 without axioms, and proves the exact score
 
@@ -8,7 +8,12 @@ without axioms, and proves the exact score
 
 The score bound formalised here is
 
-    f_(omega+1)^3 ( f_omega^3(14) ) < sigma .
+    f_omega1^3 ( f_omega^3(14) ) < sigma ,
+
+with the Knuth-arrow functions `f_omega n = 2 ↑^(n+1) (n+3)` and
+`f_omega1 n = f_omega^n(n)`; in the fast-growing hierarchy this gives
+f_(omega+1)^3(f_omega^3(14)) < sigma (`FGH_BB83.bb83_fgh` in the repository's
+[`FGH/`](../FGH/README.md) directory).
 
 ## Transition table
 

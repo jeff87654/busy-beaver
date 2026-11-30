@@ -1,4 +1,4 @@
-# Coq proofs for `1RB3LB4LC2RA4LB_2LC3RB1LC2RA1RZ_3RB1LB3LC2RC4LC` (BB(3,5) champion)
+# Coq proofs for `1RB3LB4LC2RA4LB_2LC3RB1LC2RA1RZ_3RB1LB3LC2RC4LC` (BB(3,5))
 
 This directory is a Coq development on top of [busycoq](https://github.com/meithecatte/busycoq)
 (Coq 8.20), with logical root `TM35`.  For this 3-state, 5-symbol machine (B4 = `1RZ` is the
@@ -16,9 +16,10 @@ halt, `None` in Coq) it proves:
   **σ = 2 ↑^0 (2 ↑^1 (… (2 ↑^(2 g15 + 15) 4) …))**, where `aw j n x` is the nested Knuth
   expression and `knuth n a b` is Knuth's `a ↑^n b` (`knuth 0 a b = a * b`,
   `knuth (n+1) a b = (knuth n a)^b 1`);
-- `BB35_score.fomega_lt_sigma : f_omega (knuth 15 2 5) < sigma`, i.e. **σ > f_ω(2 ↑^15 5)**,
-  where `f_omega n = 2 ↑^(n+1) (n+3)` is the arrow normal form of the omega-th element of the
-  fast-growing hierarchy;
+- `BB35_score.fomega_lt_sigma : f_omega (knuth 15 2 5) < sigma`, i.e. **σ > F(2 ↑^15 5)**,
+  where `f_omega n = F(n) = 2 ↑^(n+1) (n+3)` is a Knuth-arrow function (not the fast-growing
+  hierarchy's f_ω; it is at least f_ω(n) for n ≥ 4, and `../../FGH/FGH_BB35.v` restates the
+  bound as f_ω(2 ↑^15 5) < σ in the FGH);
 - `BB35_score.g_closed : 2 * g (S k) m + 4 = knuth k 2 (2 * m + 4)` and
   `BB35_score.g_iter_closed : 2 * Nat.iter n (g k) 0 + 4 = knuth k 2 (n + 2)` -- the closed
   form of the `g` hierarchy (Ligocki's theorem);
@@ -27,7 +28,7 @@ halt, `None` in Coq) it proves:
 - `BB35_rules.B_rule : Bcfg (S k) n m r -->* Bcfg (S k) 0 (Nat.iter n (g k) m) r` -- Ligocki's
   Theorem 3, the double induction;
 - `BB35_rules.rule1 / rule2 / rule3` -- the three BB(3,5)-specific rules;
-- `BB35_score.bb35_main`: halting, the exact halting configuration and `σ > f_ω(2 ↑^15 5)` in
+- `BB35_score.bb35_main`: halting, the exact halting configuration and `σ > F(2 ↑^15 5)` in
   one statement.
 
 ## Files
@@ -48,7 +49,7 @@ halt, `None` in Coq) it proves:
 
     BUSYCOQ=/path/to/busycoq/verify ./compile_clean.sh
 
-This compiles the 6 files in dependency order (about 30 s; `BB35_start.v` takes most of it) and
+This compiles the 6 files in dependency order (about 2 min; `BB35_start.v` takes most of it) and
 then runs `probe.v`, writing `probe.log`.  `BUSYCOQ` must point to the `verify/` directory of a
 busycoq checkout with `Individual.vo` built.  COQC may name a specific `coqc`.  `_CoqProject`
 (for editors) assumes busycoq is checked out at the root of this repository; the build script
@@ -75,11 +76,10 @@ and does not contain `Axioms:`.
 
 ## Verification record
 
-`compile_clean.log` and `probe.log` are from a from-scratch build on 2025-10-31: Coq 8.20,
-Windows 11.  A fresh directory held only the seven `.v` files, `_CoqProject` and
-`compile_clean.sh`, next to the busycoq `verify/` directory.  Command:
-`BUSYCOQ=D:/busycoq/verify ./compile_clean.sh` (exit 0; `BB35_start.v` 15 s, the other five
-2-3 s each; the probe 2 s).  stderr was empty.  `sha256.txt` has the hashes of the sources.
+`compile_clean.log` and `probe.log` are from a from-scratch build on 2026-11-29 (Coq 8.20.1, Windows 11, busycoq
+`bd2e36f`): `BUSYCOQ=/path/to/busycoq/verify ./compile_clean.sh`, exit 0, about 2 minutes in all (`BB35_start.v`
+47 s, the other five files about 10 s each), 35 of 35 theorems closed.  CI job `bb35` repeats the build.
+`sha256.txt` has the hashes of the sources.
 
 The machine's behaviour is independently cross-checked by the Python tools in `../tools/`
 (`trace35b.py` is an absolute-position simulator that recognises the macro shapes, `macro35.py`

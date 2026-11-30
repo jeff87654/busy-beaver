@@ -5,7 +5,10 @@ logical root `TM83`.  It proves, without axioms, that the machine halts from
 the blank tape and that its sigma score is `2*mfin+7`.  The score
 inequality formalised here is
 
-    f_omega1^3 (f_omega^3 14) < sigma .
+    f_omega1^3 (f_omega^3 14) < sigma ,
+
+for the Knuth-arrow functions `f_omega`, `f_omega1` (not the fast-growing hierarchy's; `../../FGH/FGH_BB83.v`
+restates the bound as `f_(omega+1)^3(f_omega^3(14)) < sigma` in the FGH).
 
 ## Main theorems
 
@@ -37,10 +40,10 @@ Supporting facts: `BB83_rules.B_rule`, `rule2`, `rule3a`, `rule3b`,
 
 ## Check it
 
-    BUSYCOQ=D:/busycoq/verify ./compile_clean.sh
+    BUSYCOQ=/path/to/busycoq/verify ./compile_clean.sh
 
 The script compiles the six files in dependency order and then `probe.v`.
-Expected `probe.log`: 9 occurrences of `Closed under the global context` and
+Expected `probe.log`: 11 occurrences of `Closed under the global context` and
 no `Axioms:` line.
 
 `probe.v` checks by `vm_compute` that the Coq table `tm` equals the machine

@@ -1,22 +1,24 @@
+# From-scratch build of BB64/verify after the PR #72 follow-up, 2026-11-29: Coq 8.20.1 (Coq Platform 2025.01), Windows 11,
+# shared machine (wall-clock times, total=107 s in all); busycoq bd2e36f.  Command: BUSYCOQ=<busycoq>/verify ./compile_clean.sh; stderr was empty.
 == fgh/Ord.v ==
-   ok, 4 s
+   ok, 9 s
 == fgh/KnuthFGH.v ==
-   ok, 4 s
+   ok, 8 s
 == BB64.v ==
-   ok, 4 s
+   ok, 8 s
 == Individual64.v ==
-   ok, 4 s
+   ok, 8 s
 == BB64_rules.v ==
-   ok, 4 s
+   ok, 9 s
 == BB64_run.v ==
-   ok, 3 s
+   ok, 9 s
 == BB64_score.v ==
-   ok, 4 s
+   ok, 8 s
 == BB64_bound.v ==
-   ok, 6 s
+   ok, 17 s
 == FGH_BB64.v ==
 Closed under the global context
-   ok, 6 s
+   ok, 14 s
 COMPILE DONE
 == probe ==
 probe: 8 of 8 theorems closed under the global context

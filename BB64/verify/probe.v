@@ -10,7 +10,7 @@
         and sigma counts the tape after its write), and the start configuration
         is the blank tape in state A;
 
-    (2) the main theorems have the stated types, including the exact requested
+    (2) the main theorems have the stated types, including the
         fast-growing-hierarchy bound f_(omega+1)^4(65536) < sigma;
 
     (3) they use no axioms (all "Closed under the global context"). *)

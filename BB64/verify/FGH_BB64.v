@@ -83,7 +83,7 @@ Proof.
            f_omega1_mono64 W_le_f1 W_ge_4 i x Hx).
 Qed.
 
-(** The exact statement requested:  f_(omega+1)^4(65536) < sigma. *)
+(** In the fast-growing hierarchy:  f_(omega+1)^4(65536) < sigma. *)
 Theorem bb64_fgh_four :
   Nat.iter 4 (FGH (osucc omega)) (2 ^ 16) < BB64_score.sigma.
 Proof.
