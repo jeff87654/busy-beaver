@@ -190,8 +190,8 @@ The layers:
 ## 6. Verification
 
 - Coq: [`verify_q9/`](verify_q9/), CI job `bb9-q9` (`python3 check.py -j 4`: compiles 12 files, runs the probe,
-  requires seven closed theorems and no Admitted/Axiom/admit/Parameter). Local clean build and CI times are in
-  [`verify_q9/README.md`](verify_q9/README.md).
+  requires seven closed theorems and no Admitted/Axiom/admit/Parameter). A local clean build took 193 s at two
+  files in parallel; in CI the job takes about 2.5 minutes (62 s for the build).
 - Before the proof, each local rule was checked by literal simulation on grids of parameters, and the epoch
   recurrence was iterated on run-length lists with the big values kept symbolic.
 - The finders' Lean proof (section 7) was not built or checked here.

@@ -64,4 +64,5 @@ busycoq's `Individual.vo` and `Flip.vo` must be built (as in the CI job `bb9-q9`
 in dependency stages (files of one stage in parallel), runs the probe, requires seven theorems closed under the
 global context, no `Axioms:`, and no Admitted / Axiom / admit / Parameter in the sources, and prints PASS. A local
 clean build took 193 s at two files in parallel (sum of file times 217 s; `Q9Abstract.v` 73 s, `Q9Start.v` 48 s, the
-others 7 to 14 s each); `probe.log` is from it.
+others 7 to 14 s each); `probe.log` is from it. In CI (job `bb9-q9`, four at a time) the job takes
+about 2.5 minutes (62 s for the build, sum of file times 61 s).
